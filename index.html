@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glucides de l'assiette</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e8452c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glucides">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and reassuring, a tool used at every meal
+   IDEA a real dinner plate: what you put on it fills its rim
+   PICTURE the plate drawn large, each food a coloured share of the rim, the total in the centre
+   COLOUR white ground, deep ink, tomato accent, food-coloured shares
+   TYPE Outfit for titles and figures + Figtree for text
+   LAYOUT laptop: plate left (sticky), search and list right; phone: title, plate, search, list, slim total bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171c);--ink:light-dark(#1b1d24,#eef0f3);--soft:light-dark(#5c606b,#a9aeb8);--line:light-dark(#e3e2dd,#2c2f37);--panel:light-dark(#f6f5f1,#1d2027);--plate:light-dark(#f3f2ee,#23262e);--rim:light-dark(#e6e4de,#2e323b);--acc:#e8452c;--accink:light-dark(#c0331d,#ff7a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:72px}
+h1,h2,.big{font-family:Outfit,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800;text-wrap:balance}
+h2{font-size:22px;font-weight:700;margin-bottom:12px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header p{margin:8px 0 0;color:var(--soft);max-width:60ch}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:start}
+.left{position:sticky;top:16px}
+.fig{position:relative;width:100%;max-width:420px;aspect-ratio:1;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.big{font-size:clamp(52px,9vw,84px);font-weight:800;font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;font-weight:700;margin-left:4px}
+.ctr .lab{color:var(--soft);font-size:15px}
+.ctr .por{font-family:Outfit,sans-serif;font-weight:700;color:var(--accink);font-size:18px;margin-top:4px;min-height:1.4em}
+.seg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 0}
+.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 14px Figtree,sans-serif;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.save{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.save input{flex:1 1 12em;width:auto}.save .btn{flex:1 0 auto}
+input,select{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
+.btn{border:0;background:var(--acc);color:#fff;font:700 15px Figtree,sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.07)}
+.panel{background:var(--panel);border-radius:16px;padding:18px}
+.panel+.panel{margin-top:18px}
+.res{list-style:none;margin:10px 0 0;padding:0;max-height:300px;overflow-y:auto}
+.res li button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;padding:10px 4px;min-height:44px;cursor:pointer}
+.res li button:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.res .n{flex:1}
+.res .v{color:var(--soft);font-size:14px;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cats button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:14px Figtree,sans-serif;min-height:36px;cursor:pointer}
+.cats button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto 36px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows .nm{line-height:1.25}
+.rows .nm span{display:block;color:var(--soft);font-size:13px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.qty button{border:0;background:none;color:var(--ink);width:36px;height:42px;font-size:20px;cursor:pointer}
+.qty input{border:0;width:58px;text-align:right;padding:6px 2px;min-height:40px;font-variant-numeric:tabular-nums;background:transparent}
+.qty em{font-style:normal;color:var(--soft);padding-right:8px;font-size:14px}
+.cg{font-family:Outfit,sans-serif;font-weight:700;font-size:18px;white-space:nowrap;text-align:right;min-width:4.2em;font-variant-numeric:tabular-nums}
+.x{border:0;background:none;color:var(--soft);font-size:22px;width:36px;height:44px;cursor:pointer;border-radius:8px}
+.x:hover{color:var(--accink)}
+.empty{color:var(--soft);padding:14px 0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-family:Outfit,sans-serif;font-weight:700;font-size:20px}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.form label{font-size:13px;color:var(--soft);display:grid;gap:4px}
+.favs{list-style:none;margin:0;padding:0}
+.favs li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.favs .n{flex:1 1 12em;font-weight:600}
+.favs .n span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.warn{border-left:4px solid var(--acc);padding:12px 16px;background:var(--panel);border-radius:0 12px 12px 0;font-size:15px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);display:none;justify-content:space-between;align-items:center;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));font-family:Outfit,sans-serif;font-weight:700;font-size:20px;z-index:5}
+.bar span{font-size:15px;font-weight:500;opacity:.8}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:6;font-size:15px}
+.toast button{background:none;border:0;color:var(--acc);font:700 15px Figtree,sans-serif;cursor:pointer;min-height:36px}
+.photo{border:2px dashed color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 5%,var(--panel))}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.pick label.btn{display:inline-flex;align-items:center}
+.pick input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.thumb{width:72px;height:72px;border-radius:10px;object-fit:cover;display:none}
+.est{margin-top:12px}
+.est .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--soft)}
+.est ul{list-style:none;margin:8px 0;padding:0}
+.est li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.est li .n{flex:1;line-height:1.25}.est li .n span{display:block;font-size:13px;color:var(--soft)}
+.est .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dishes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dish{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 10px;font:600 13px Figtree,sans-serif;cursor:pointer;min-width:84px}
+.dish[aria-pressed=true],.tile:active{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.cdim{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-top:10px}.cdim label{font-size:13px;color:var(--soft);display:grid;gap:4px}
+.dim{display:flex;align-items:center;gap:6px}.dim input{width:90px}.dim em{font-style:normal;color:var(--soft)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center;margin-top:14px}
+.ctop svg{width:100%;max-width:260px;display:block;margin:0 auto}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 4px;font:600 13px/1.2 Figtree,sans-serif;cursor:pointer;min-height:72px;text-align:center}
+.tile:hover{border-color:var(--acc)}
+.citems{list-style:none;margin:12px 0 0;padding:0}
+.citems>li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.chd{display:flex;align-items:center;gap:8px}.chd b{flex:1;font-family:Outfit,sans-serif;font-size:18px}
+.seg2{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.seg2 button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font:14px Figtree,sans-serif;min-height:36px;cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.seg2.cook button[aria-pressed=true]{background:#3f9c5a;border-color:#3f9c5a;color:#fff}
+.crow{margin-top:8px}
+.hrow{display:grid;grid-template-columns:minmax(0,172px) minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
+.hrow svg{width:100%;height:auto}.hl{display:grid;gap:2px;font-size:14px}.hl span{color:var(--soft);font-size:13px}
+.hl input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--acc)}
+.cres{margin:8px 0 0;font-size:15px}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}.ctop svg{max-width:220px}.hrow{grid-template-columns:minmax(0,1fr)}.hrow svg{max-width:240px}}
+.say textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);resize:vertical;box-sizing:border-box;margin-top:10px}
+.say .mic[aria-pressed=true]{background:var(--acc);color:#fff}
+.status{font-size:15px;margin-top:10px;color:var(--soft)}
+.sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:4px 0 2px}.sum b{font-family:Outfit,sans-serif;font-size:30px;font-weight:800;color:var(--accink)}.sum span{color:var(--soft)}
+.est .tag.dit{background:color-mix(in srgb,#3f9c5a 16%,transparent);color:var(--ink)}.est .tag.appris{background:color-mix(in srgb,#6fa8d6 22%,transparent);color:var(--ink)}
+.est li.unk{background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:10px;padding:8px 10px;border:0;margin-top:6px}
+#sayEst li:not(.unk){display:grid;grid-template-columns:auto minmax(0,1fr) auto 36px;gap:4px 10px}#sayEst li:not(.unk) .n{grid-column:1/-1}#sayEst li .tag{justify-self:start}
+select.sw{display:block;margin-top:4px;width:auto;max-width:100%;min-height:34px;padding:2px 0;font-size:14px;color:var(--accink);background:transparent;border:0;border-radius:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sayEst li.unk select.sw{width:100%;border:1px solid var(--line);background:var(--bg);text-decoration:none;color:var(--ink);padding:4px 8px;border-radius:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 14px Figtree,sans-serif;min-height:40px;cursor:pointer}
+.chip.meal{border-color:color-mix(in srgb,var(--acc) 50%,transparent)}
+.tday{display:flex;justify-content:space-between;font-family:Outfit,sans-serif;font-weight:700;font-size:18px;border:0!important}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;margin-right:8px;padding:6px 12px;border-radius:999px;background:var(--panel);font-size:14px;color:var(--ink)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#3f9c5a}
+.lower3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+@media(max-width:1100px){.lower3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.lower3{grid-template-columns:minmax(0,1fr)}}
+circle.s{transition:stroke-dasharray .35s ease}
+@media (prefers-reduced-motion:reduce){circle.s{transition:none}}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.left{position:static}.fig{max-width:340px}.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.form label:first-child{grid-column:1/-1}.rows li{grid-template-columns:12px minmax(0,1fr) auto 32px;row-gap:6px}.rows .qty{grid-column:2}.rows .cg{grid-column:3;grid-row:2}.rows .x{grid-column:4;grid-row:1}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Glucides de l'assiette</h1>
+<p>Décrivez le repas en une phrase ou ajoutez chaque aliment avec son poids : le total des glucides se calcule tout seul, sur le téléphone, même sans réseau.</p>
+<span class="pill" id="offline" hidden><i></i>Hors ligne : tout fonctionne</span><button class="btn ghost" id="inst" hidden style="margin-top:10px">Installer l'appli</button>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap main">
+<section class="left" aria-label="Total de l'assiette">
+  <div class="fig" id="fig">
+    <svg viewBox="0 0 300 300" id="plate" role="img" aria-label="Assiette et part de glucides de chaque aliment"></svg>
+    <div class="ctr"><div class="big" id="total">0<small>g</small></div><div class="lab">de glucides</div><div class="por" id="por"></div></div>
+  </div>
+  <div class="seg" role="group" aria-label="Affichage des portions">
+    <button id="m0" data-m="0">Grammes seulement</button>
+    <button id="m10" data-m="10">+ portions de 10 g</button>
+    <button id="m15" data-m="15">+ portions de 15 g</button>
+  </div>
+  <form class="save" id="saveF">
+    <input id="favName" placeholder="Nom du repas (ex. dîner pâtes)" aria-label="Nom du repas favori">
+    <button class="btn" type="submit">Garder en favori</button>
+  </form>
+</section>
+
+<section>
+  <div class="panel photo say" id="sayP">
+    <h2>Décrire le repas en une phrase</h2>
+    <p class="note" style="margin:0">Dites ou écrivez ce qu'il y a dans l'assiette, avec les quantités si vous les connaissez. Par exemple : « une grosse assiette de pâtes bolognaise, 2 tranches de baguette, une pomme et un yaourt aux fruits ». Le calcul se fait sur l'appareil, sans IA ni réseau. Pour parler, touchez le micro du clavier.</p>
+    <textarea id="sayT" aria-label="Description du repas" placeholder="Ex. un bol de riz, du poulet, des haricots verts et une banane"></textarea>
+    <div class="pick">
+      <button class="btn" id="sayGo">Calculer</button>
+      <button class="btn ghost mic" id="sayMic" hidden aria-pressed="false">🎤 Parler</button>
+      <button class="btn ghost" id="sayStop" hidden>Arrêter</button>
+    </div>
+    <div class="status" id="sstat" role="status"></div>
+    <div class="est" id="sayEst" hidden></div>
+  </div>
+  <div class="panel" id="cmpP">
+    <h2>Composer l'assiette en images</h2>
+    <p class="note" style="margin:0">Choisissez le contenant, touchez les aliments, dites quelle place chacun prend et à quelle hauteur il monte. L'appli en déduit les grammes, sans photo ni réseau.</p>
+    <div class="dishes" id="cDish" role="group" aria-label="Contenant"></div>
+    <div class="cdim" id="cDim"></div>
+    <div class="cgrid">
+      <div class="ctop" id="cTop"></div>
+      <div class="tiles" id="cTiles" role="group" aria-label="Aliments à poser"></div>
+    </div>
+    <ul class="citems" id="cItems"></ul>
+    <div id="cSum"></div>
+    <p class="note">Hypothèses de calcul : grammes = surface occupée × hauteur × forme du tas (bombé ≈ 0,6, tranche plate ≈ 0,9) × densité de l'aliment servi (ex. pâtes 0,55, riz 0,75, purée 0,9, frites 0,35 g/cm³). Mesurez une fois votre assiette (le diamètre de la partie plate) pour plus de précision. Un doigt à plat ≈ 1,5 cm.</p>
+  </div>
+  <div class="panel">
+    <h2>Ajouter un aliment</h2>
+    <div id="sug"></div>
+    <input id="q" type="search" placeholder="Rechercher : pâtes, pomme, baguette…" autocomplete="off" aria-label="Rechercher un aliment">
+    <div class="cats" id="cats"></div>
+    <ul class="res" id="res"></ul>
+  </div>
+  <div class="panel">
+    <h2>Dans l'assiette</h2>
+    <p class="note" id="sample" hidden>Exemple d'assiette pour montrer le fonctionnement. Videz-la pour commencer.</p>
+    <ul class="rows" id="rows"></ul>
+    <div class="tot"><span>Total</span><span id="tot2">0 g</span></div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="eat">J'ai mangé ce repas</button><button class="btn ghost" id="clear">Vider l'assiette</button></div>
+  </div>
+  <div class="panel">
+    <h2>Aujourd'hui</h2>
+    <ul class="favs" id="today"></ul>
+  </div>
+</section>
+</div></main>
+
+<section class="band" style="background:var(--panel)"><div class="wrap lower3">
+  <div>
+    <h2>Repas favoris</h2>
+    <ul class="favs" id="favs"></ul>
+  </div>
+  <div>
+    <h2>Aliment personnalisé</h2>
+    <p class="note" style="margin:0 0 10px">Recopiez la valeur « glucides pour 100 g » de l'étiquette. L'aliment restera dans la liste.</p>
+    <form class="form" id="custF">
+      <label>Nom<input id="cName" required placeholder="ex. Céréales de la marque X"></label>
+      <label>Glucides / 100 g<input id="cCarb" required type="number" min="0" max="100" step="0.1" inputmode="decimal"></label>
+      <label>Portion (g)<input id="cPor" type="number" min="1" step="1" inputmode="numeric" placeholder="100"></label>
+      <button class="btn" type="submit">Ajouter</button>
+    </form>
+    <ul class="favs" id="customs" style="margin-top:10px"></ul>
+  </div>
+  <div>
+    <h2>Ce que l'appli a retenu</h2>
+    <p class="note" style="margin:0 0 10px">Vos portions habituelles et les mots que vous lui avez appris. Touchez × pour oublier.</p>
+    <ul class="favs" id="mem"></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="warn"><strong>Important.</strong> Cet outil aide au calcul mais ne remplace pas l'avis du médecin ou du diabétologue, ni le schéma d'insuline prescrit. Les valeurs viennent surtout de la Base de données suisse des valeurs nutritives (OSAV, version 7.1, juillet 2026), complétée par la table Ciqual (Anses) et quelques étiquettes de produits vendus en Suisse : la source est indiquée sous chaque aliment. Ce sont des moyennes : elles varient selon la recette, la marque et la cuisson. Quand une étiquette existe, sa valeur est la plus fiable. Les poids sont ceux des aliments tels qu'ils sont mangés (pâtes et riz cuits). La phrase est comprise par l'appli elle-même, sur l'appareil : rien n'est envoyé. Ses quantités (« une assiette », « un bol ») sont des moyennes, à vérifier et corriger. La composition en images calcule les grammes à partir de la place et de la hauteur que vous indiquez, avec des densités moyennes : c'est une estimation, à vérifier sur la balance de temps en temps.</div>
+  <p class="note">Favoris, journal, aliments personnalisés et ce que l'appli a appris restent dans ce navigateur, sur cet appareil. Pour l'installer sur un iPhone : ouvrez la page dans Safari, touchez Partager puis « Sur l'écran d'accueil ». Sur Android : menu de Chrome puis « Installer l'application ». Elle marche ensuite sans réseau.</p>
+</div></section>
+
+<div class="bar" id="bar"><span>Total de l'assiette</span><b id="tot3">0 g</b></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Annuler</button></div>
+
+<script>
+{
+const CATS={fec:["Féculents","#f2b134"],pain:["Pains et viennoiseries","#c98a3c"],pdj:["Petit-déjeuner","#e0a458"],fruit:["Fruits","#e8452c"],leg:["Légumes","#3f9c5a"],lait:["Laitiers","#6fa8d6"],plat:["Plats","#e07b39"],sucre:["Sucré","#d6457a"],bois:["Boissons","#8a6fd1"],snack:["Apéritif et sauces","#9a8f7a"],perso:["Mes aliments","#55606e"]};
+// [nom, catégorie, glucides disponibles pour 100 g, portion habituelle en g, source]
+// Sources : CH = Base de données suisse des valeurs nutritives (OSAV), V 7.1, juillet 2026 ; CQ = table Ciqual (Anses), quand l'aliment manque dans la base suisse ; ÉT = étiquette du produit vendu en Suisse.
+const SRC={CH:"base suisse OSAV",CQ:"Ciqual",ÉT:"étiquette"};
+const BASE=[
+["Pâtes cuites","fec",31,200,"CH"],["Pâtes aux œufs cuites","fec",25,200,"CH"],["Pâtes complètes cuites","fec",27,200,"CH"],["Riz blanc cuit","fec",26,150,"CH"],["Riz complet cuit","fec",27,150,"CH"],["Semoule / couscous cuit","fec",31,150,"CH"],["Quinoa cuit","fec",19,150,"CH"],["Boulgour cuit","fec",18,150,"CQ"],["Pommes de terre cuites à l'eau","fec",16,200,"CH"],["Pommes de terre au four (avec peau)","fec",21,200,"CH"],["Purée de pommes de terre","fec",13,200,"CH"],["Rösti","fec",15,200,"CH"],["Frites","fec",33,150,"CH"],["Frites au four (surgelées)","fec",23,150,"CH"],["Patate douce cuite","fec",17,150,"CH"],["Gnocchis cuits","fec",34,150,"CH"],["Spätzli cuits","fec",24,150,"CH"],["Lentilles cuites","fec",14,150,"CH"],["Pois chiches cuits","fec",17,150,"CH"],["Haricots rouges cuits","fec",14.5,150,"CH"],["Haricots blancs cuits","fec",14.5,150,"CH"],["Maïs doux en conserve","fec",18,80,"CH"],["Petits pois cuits","fec",12.5,150,"CH"],["Raviolis frais cuits","fec",25,200,"CH"],["Polenta cuite","fec",17,150,"CH"],
+["Baguette","pain",51,40,"CH"],["Pain blanc","pain",49,40,"CH"],["Pain mi-blanc","pain",46,40,"CH"],["Pain bis","pain",44,40,"CH"],["Pain complet","pain",38,40,"CH"],["Pain de seigle","pain",39,40,"CH"],["Petit pain","pain",52,50,"CH"],["Pain de mie (tranche ≈ 25 g)","pain",46,25,"CH"],["Biscotte (≈ 10 g)","pain",75,10,"CH"],["Croissant","pain",40,60,"CH"],["Pain au chocolat","pain",45,65,"CQ"],["Brioche","pain",46,40,"CH"],["Tresse au beurre","pain",46,50,"CH"],["Crêpe nature","pain",26,60,"CQ"],["Wrap / tortilla de blé","pain",50,60,"CQ"],["Pizza margherita","pain",28,300,"CQ"],
+["Flocons d'avoine","pdj",60,40,"CH"],["Muesli","pdj",59,50,"CH"],["Birchermüesli préparé","pdj",11,200,"CH"],["Porridge au lait (sans sucre)","pdj",16,250,"CH"],["Corn flakes","pdj",82,30,"CH"],["Céréales au chocolat","pdj",77,30,"CH"],["Confiture","pdj",59,20,"CH"],["Miel","pdj",76,15,"CH"],["Pâte à tartiner chocolat-noisette","pdj",56,20,"CH"],["Sucre (morceau ≈ 5 g)","pdj",100,5,"CH"],
+["Pomme","fruit",12,150,"CH"],["Poire","fruit",11,150,"CH"],["Banane","fruit",20,120,"CH"],["Orange","fruit",8,150,"CH"],["Clémentine","fruit",9,70,"CH"],["Kiwi","fruit",11,80,"CH"],["Raisin","fruit",15,125,"CH"],["Fraises","fruit",6,125,"CH"],["Framboises","fruit",6,125,"CH"],["Myrtilles","fruit",11,125,"CH"],["Cerises","fruit",13,125,"CH"],["Pêche","fruit",9,150,"CH"],["Abricot","fruit",9,45,"CH"],["Ananas","fruit",12,150,"CH"],["Mangue","fruit",14,150,"CH"],["Melon","fruit",8,200,"CQ"],["Pastèque","fruit",8,250,"CH"],["Compote sans sucre ajouté","fruit",12,100,"CH"],["Compote sucrée","fruit",20.5,100,"CH"],["Dattes","fruit",65,20,"CH"],["Raisins secs","fruit",73,30,"CH"],["Abricots secs","fruit",59,30,"CH"],
+["Carottes cuites","leg",8,150,"CH"],["Carottes râpées","leg",7.6,100,"CH"],["Tomate","leg",3.3,120,"CH"],["Courgette cuite","leg",2,150,"CH"],["Haricots verts cuits","leg",4.3,150,"CH"],["Brocoli cuit","leg",2.9,150,"CH"],["Épinards cuits","leg",1.6,150,"CH"],["Salade verte","leg",1.2,50,"CH"],["Concombre","leg",1.8,100,"CH"],["Poivron","leg",5,100,"CH"],["Betterave cuite","leg",10,100,"CH"],["Champignons","leg",1.2,100,"CH"],["Courge / potiron cuit","leg",4.7,150,"CH"],["Oignon cuit","leg",7,50,"CH"],["Petits pois-carottes","leg",9.8,150,"CH"],["Soupe de légumes","leg",6,250,"CH"],["Ratatouille","leg",4.4,200,"CH"],
+["Lait demi-écrémé","lait",4.7,250,"CH"],["Lait chocolaté","lait",10,250,"CH"],["Ovomaltine préparée au lait","lait",9.7,250,"CH"],["Yaourt nature","lait",4.5,125,"CH"],["Yaourt aux fruits sucré","lait",14,125,"CH"],["Fromage blanc nature","lait",4,100,"CH"],["Séré aux fruits","lait",14,125,"CH"],["Petit-suisse nature","lait",3.6,60,"CQ"],["Crème dessert vanille","lait",18,125,"CH"],["Riz au lait","lait",19,150,"CH"],["Glace vanille","lait",24,60,"CH"],["Fromage (emmental, camembert…)","lait",0,30,"CH"],
+["Lasagnes bolognaise","plat",13,300,"CH"],["Hachis parmentier","plat",10,300,"CQ"],["Quiche lorraine","plat",14.5,150,"CH"],["Croque-monsieur","plat",27,150,"CH"],["Sandwich jambon-beurre","plat",36,250,"CQ"],["Sandwich baguette garni (Suisse)","plat",18,250,"CH"],["Hamburger","plat",25,200,"CH"],["Nuggets de poulet","plat",16,120,"CQ"],["Bâtonnets de poisson panés","plat",17,120,"CH"],["Escalope / cordon bleu pané","plat",10,150,"CH"],["Fondue au fromage (sans le pain)","plat",1,200,"CH"],["Viande, poisson ou œuf","plat",0,120,"CH"],["Jambon","plat",1,45,"CH"],["Cervelas","plat",0.5,100,"CH"],
+["Chocolat noir 70 %","sucre",34,20,"CQ"],["Chocolat au lait","sucre",57,20,"CH"],["Petit-beurre (≈ 8 g)","sucre",73,8,"ÉT"],["Cookie","sucre",59,15,"CH"],["Madeleine","sucre",53,25,"CH"],["Gâteau au chocolat","sucre",45,80,"CH"],["Tarte aux pommes","sucre",20.5,120,"CH"],["Éclair","sucre",30,80,"CQ"],["Gaufre","sucre",36,60,"CH"],["Biscôme / pain d'épice","sucre",69,30,"CH"],["Meringue","sucre",92,10,"CH"],["Barre chocolatée au caramel","sucre",66,50,"CQ"],["Barre de céréales","sucre",64,25,"CH"],["Bonbons","sucre",80,20,"CH"],
+["Jus d'orange","bois",9.6,200,"CH"],["Jus de pomme","bois",11.4,200,"CH"],["Soda sucré (cola)","bois",10.6,330,"ÉT"],["Rivella rouge","bois",9,330,"ÉT"],["Ice tea / thé froid sucré","bois",7.5,330,"CH"],["Limonade sucrée","bois",9,330,"CH"],["Sirop dilué","bois",13.6,250,"CH"],["Smoothie","bois",12,250,"CQ"],["Bière","bois",3.1,250,"CH"],["Bière sans alcool","bois",4.9,330,"CH"],["Soda zéro / light","bois",0,330,"CH"],
+["Chips","snack",49,30,"CH"],["Pop-corn salé","snack",63,30,"CH"],["Crackers apéritif","snack",66,30,"CH"],["Amandes, noix","snack",8,30,"CH"],["Cacahuètes grillées","snack",15,30,"CH"],["Ketchup","snack",26,15,"CH"],["Sauce tomate cuisinée","snack",9.7,80,"CH"],["Mayonnaise","snack",2.6,15,"CH"]
+];
+const KEY="glucides.v1";
+let st=null;
+try{st=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+const first=!st;
+st=st||{plate:[["Pâtes cuites",200],["Sauce tomate cuisinée",80],["Pomme",150],["Yaourt nature",125]],mode:0,favs:[],custom:[]};
+st.learn=st.learn&&typeof st.learn==="object"?st.learn:{};st.learn.u=st.learn.u||{};st.learn.a=st.learn.a||{};st.log=Array.isArray(st.log)?st.log:[];
+let filter="",cat="";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const fmt=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:n<10?1:0});
+const foods=()=>st.custom.map(c=>[c[0],"perso",c[1],c[2]]).concat(BASE);
+const find=n=>foods().find(f=>f[0]===n);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const carbs=([n,g])=>{const f=find(n);return f?f[2]*g/100:0};
+
+function drawPlate(items,total){
+  const R=112,C=150;let acc=0;
+  const segs=items.filter(i=>i.c>0).map(i=>{const p=total?i.c/total*100:0;const gap=p>1.2?0.6:0;const s=`<circle class="s" cx="${C}" cy="${C}" r="${R}" pathLength="100" fill="none" stroke="${CATS[i.cat][1]}" stroke-width="34" stroke-dasharray="${Math.max(p-gap,0)} ${100-p+gap}" stroke-dashoffset="${-acc}" transform="rotate(-90 ${C} ${C})"/>`;acc+=p;return s}).join("");
+  $("plate").innerHTML=`<defs><radialGradient id="pg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--plate)"/></radialGradient></defs>
+  <ellipse cx="156" cy="160" rx="146" ry="146" fill="color-mix(in srgb,var(--ink) 8%,transparent)"/>
+  <circle cx="${C}" cy="${C}" r="146" fill="var(--rim)"/><circle cx="${C}" cy="${C}" r="140" fill="url(#pg)"/>
+  <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="color-mix(in srgb,var(--ink) 7%,transparent)" stroke-width="34"/>${segs}
+  <circle cx="${C}" cy="${C}" r="93" fill="var(--bg)"/><circle cx="${C}" cy="${C}" r="93" fill="none" stroke="var(--rim)" stroke-width="2"/>`;
+}
+function render(){
+  const items=st.plate.map(p=>{const f=find(p[0])||[p[0],"perso",0,100];return{n:p[0],g:p[1],cat:f[1],per:f[2],src:f[4],c:f[2]*p[1]/100}});
+  const total=items.reduce((a,i)=>a+i.c,0);
+  drawPlate(items,total);
+  $("total").innerHTML=`${fmt(total)}<small>g</small>`;
+  const t=fmt(total)+" g";$("tot2").textContent=t;
+  $("tot3").textContent=st.mode?`${t} · ${fmt(total/st.mode)} portions`:t;
+  $("por").textContent=st.mode?`≈ ${fmt(total/st.mode)} portion${total/st.mode>=2?"s":""} de ${st.mode} g`:"";
+  for(const m of [0,10,15])$("m"+m).setAttribute("aria-pressed",st.mode===m);
+  $("rows").innerHTML=items.length?items.map((i,k)=>`<li><span class="dot" style="background:${CATS[i.cat][1]}"></span><div class="nm">${esc(i.n)}<span>${fmt(i.per)} g pour 100 g${i.src?" · "+SRC[i.src]:""}</span></div><div class="qty"><button data-d="-10" data-k="${k}" aria-label="Moins 10 grammes">−</button><input id="g${k}" data-k="${k}" type="number" inputmode="numeric" min="0" value="${i.g}" aria-label="Poids de ${esc(i.n)} en grammes"><em>g</em><button data-d="10" data-k="${k}" aria-label="Plus 10 grammes">+</button></div><div class="cg">${fmt(i.c)} g</div><button class="x" data-rm="${k}" aria-label="Retirer ${esc(i.n)}">×</button></li>`).join(""):`<li class="empty" style="display:block">L'assiette est vide. Cherchez un aliment ci-dessus pour l'ajouter.</li>`;
+  renderRes();renderFavs();renderToday();renderSug();renderMem();save();
+}
+function renderRes(){
+  const q=norm(filter.trim());
+  const hits=q?searchHits(filter):null;
+  const list=foods().filter(f=>(!cat||f[1]===cat)&&(!q||norm(f[0]).includes(q)||hits.has(f[0])));
+  if(q)list.sort((a,b)=>(norm(b[0]).includes(q)?1:0)-(norm(a[0]).includes(q)?1:0));
+  $("res").innerHTML=list.length?list.slice(0,60).map(f=>`<li><button data-add="${esc(f[0])}"><span class="dot" style="background:${CATS[f[1]][1]}"></span><span class="n">${esc(f[0])}</span><span class="v">${fmt(f[2])} g / 100 g · portion ${f[3]} g${f[4]?" · "+SRC[f[4]]:""}</span></button></li>`).join(""):`<li class="empty">Aucun aliment trouvé. Ajoutez-le en « aliment personnalisé » plus bas avec la valeur de l'étiquette.</li>`;
+  $("cats").innerHTML=[["","Tous"]].concat(Object.entries(CATS).filter(([k])=>k!=="perso"||st.custom.length).map(([k,v])=>[k,v[0]])).map(([k,l])=>`<button data-cat="${k}" aria-pressed="${cat===k}">${l}</button>`).join("");
+}
+function renderFavs(){
+  $("favs").innerHTML=st.favs.length?st.favs.map((f,k)=>{const t=f.plate.reduce((a,p)=>a+carbs(p),0);return`<li><div class="n">${esc(f.name)}<span>${fmt(t)} g de glucides · ${f.plate.map(p=>esc(p[0])).join(", ")}</span></div><button class="btn ghost" data-load="${k}">Charger</button><button class="x" data-dfav="${k}" aria-label="Supprimer ${esc(f.name)}">×</button></li>`}).join(""):`<li class="empty">Aucun favori. Composez une assiette, donnez-lui un nom et enregistrez-la pour la retrouver en un geste.</li>`;
+  $("customs").innerHTML=st.custom.map((c,k)=>`<li><div class="n">${esc(c[0])}<span>${fmt(c[1])} g pour 100 g · portion ${c[2]} g</span></div><button class="x" data-dcus="${k}" aria-label="Supprimer ${esc(c[0])}">×</button></li>`).join("");
+}
+let undoFn=null,tmo=0;
+function toast(msg,fn){$("tmsg").textContent=msg;undoFn=fn;$("undo").style.display=fn?"":"none";$("toast").style.display="flex";clearTimeout(tmo);tmo=setTimeout(()=>$("toast").style.display="none",5000)}
+$("undo").onclick=()=>{if(undoFn)undoFn();$("toast").style.display="none"};
+
+$("q").addEventListener("input",e=>{filter=e.target.value;renderRes()});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.m!==undefined){st.mode=+d.m;render()}
+  else if(d.cat!==undefined){cat=d.cat;renderRes()}
+  else if(d.add){const f=find(d.add);if(!f)return;const g0=usualGrams(f);st.plate.push([f[0],g0,["·|"+f[0],1]]);$("sample").hidden=true;render();const k=st.plate.length-1;const el=$("g"+k);if(el){el.focus({preventScroll:true});el.select();el.scrollIntoView({block:"nearest"})}toast(`${f[0]} ajouté (${g0} g). Ajustez le poids si besoin : l'appli retiendra votre portion.`)}
+  else if(d.d){const k=+d.k;st.plate[k][1]=Math.max(0,st.plate[k][1]+ +d.d);render()}
+  else if(d.rm!==undefined){const k=+d.rm,old=st.plate.splice(k,1)[0];render();toast(`${old[0]} retiré.`,()=>{st.plate.splice(k,0,old);render()})}
+  else if(d.load!==undefined){const prev=st.plate;st.plate=st.favs[+d.load].plate.map(p=>[p[0],p[1]]);$("sample").hidden=true;render();window.scrollTo({top:0,behavior:"smooth"});toast("Repas chargé.",()=>{st.plate=prev;render()})}
+  else if(d.dfav!==undefined){const k=+d.dfav,old=st.favs.splice(k,1)[0];render();toast(`Favori « ${old.name} » supprimé.`,()=>{st.favs.splice(k,0,old);render()})}
+  else if(d.dcus!==undefined){const k=+d.dcus,old=st.custom.splice(k,1)[0];render();toast(`${old[0]} supprimé.`,()=>{st.custom.splice(k,0,old);render()})}
+});
+$("rows").addEventListener("change",e=>{const k=e.target.dataset.k;if(k===undefined)return;const v=parseFloat(String(e.target.value).replace(",","."));const p=st.plate[+k];p[1]=isNaN(v)||v<0?0:Math.round(v);
+  let msg="";if(Array.isArray(p[2])&&p[1]>0&&p[2][1]>0){const [key,f]=p[2],g=Math.round(p[1]/f),[u]=key.split("|");st.learn.u[key]=g;msg=u==="·"?`Noté : votre portion de ${p[0]} ≈ ${g} g.`:`Noté : pour vous, 1 ${ULAB[u]||u} de ${p[0]} ≈ ${g} g.`}
+  render();if(msg)toast(msg,null)});
+$("clear").onclick=()=>{if(!st.plate.length)return;const prev=st.plate;st.plate=[];$("sample").hidden=true;render();toast("Assiette vidée.",()=>{st.plate=prev;render()})};
+$("saveF").addEventListener("submit",e=>{e.preventDefault();if(!st.plate.length){toast("L'assiette est vide.");return}const name=$("favName").value.trim()||"Repas du "+new Date().toLocaleDateString("fr-FR");st.favs.unshift({name,plate:st.plate.map(p=>[p[0],p[1]])});$("favName").value="";render();toast(`« ${name} » enregistré dans les favoris.`)});
+$("custF").addEventListener("submit",e=>{e.preventDefault();const n=$("cName").value.trim(),c=parseFloat(String($("cCarb").value).replace(",","."));if(!n||isNaN(c))return;const p=Math.max(1,Math.round(parseFloat($("cPor").value)||100));st.custom=st.custom.filter(x=>x[0]!==n);st.custom.unshift([n,c,p]);st.plate.push([n,p]);e.target.reset();render();toast(`${n} ajouté à la liste et à l'assiette.`)});
+
+/* ---- Estimation par photo ---- */
+let photo=null,ctl=null,sampleFn=null,proposal=null,photoOK=true,estEl=null;
+const sstat=$("sstat");
+(async()=>{try{sampleFn=window.claude?await window.claude.use("sample"):null;const lim=sampleFn&&await sampleFn.limits().catch(()=>null);if(sampleFn&&lim&&!lim.images)photoOK=false}catch(e){sampleFn=null}})();
+const MSG={not_granted:"L'accès à Claude n'a pas été autorisé pour cette appli.",rate_limited:"Trop de demandes pour le moment. Réessayez dans quelques minutes.",image_rejected:"Cette photo n'a pas pu être lue. Essayez une autre photo (JPEG ou PNG).",refused:"L'analyse a été refusée pour cette photo. Essayez avec une autre photo de l'assiette.",invalid_json:"La réponse n'a pas pu être lue. Touchez à nouveau « Estimer ».",session_expired:"Reconnectez-vous à Claude puis réessayez.",images_unavailable:"L'envoi de photos n'est pas disponible ici."};
+function per100(a){const f=find(a.nom);return f?f[2]:a.c100}
+function showProposal(){
+  const p=proposal,tot=p.items.reduce((s,a)=>s+per100(a)*a.g/100,0);
+  const el=estEl;el.hidden=false;
+  const head=p.src==="texte"?`<strong>Estimation approximative, environ ${fmt(tot)} g de glucides.</strong> Les poids sont déduits de votre description : quand vous n'avez pas donné de quantité, c'est une portion habituelle. Vérifiez-les, et pesez quand c'est possible.`:`<strong>Estimation approximative, environ ${fmt(tot)} g de glucides.</strong> Les poids sont devinés à partir de la photo et peuvent être loin de la réalité. Vérifiez-les, et pesez quand c'est possible.${p.card?"":" La carte repère n'a pas été repérée : l'erreur peut être plus grande."}`;
+  el.innerHTML=`<div class="warn" style="font-size:14px">${head}</div>
+  <ul>${p.items.map(a=>`<li><div class="n">${esc(a.nom)}<span>environ ${a.g} g · ${fmt(per100(a))} g pour 100 g${find(a.nom)?"":" · hors liste"}</span></div><span class="tag">${p.src==="texte"?esc(a.conf):"confiance "+esc(a.conf||"?")}</span><b class="cg">${fmt(per100(a)*a.g/100)} g</b></li>`).join("")}</ul>
+  ${p.note?`<p class="note">${esc(p.note)}</p>`:""}
+  <div class="acts"><button class="btn" id="useR">Remplacer l'assiette</button><button class="btn ghost" id="useA">Ajouter à l'assiette</button></div>
+  <p class="note">Ensuite, ajustez chaque poids dans « Dans l'assiette ».</p>`;
+  $("useR").onclick=()=>applyProposal(true);$("useA").onclick=()=>applyProposal(false);
+}
+function applyProposal(replace){
+  const prev=st.plate.map(p=>[...p]),prevC=st.custom.map(c=>[...c]);
+  if(replace)st.plate=[];
+  for(const a of proposal.items){if(!find(a.nom))st.custom.unshift([a.nom,a.c100,a.g]);st.plate.push([a.nom,a.g])}
+  $("sample").hidden=true;estEl.hidden=true;render();
+  document.getElementById("rows").scrollIntoView({behavior:"smooth",block:"center"});
+  toast("Estimation placée dans l'assiette. Vérifiez les poids.",()=>{st.plate=prev;st.custom=prevC;render()});
+}
+
+/* ---- Décrire le repas en une phrase ---- */
+let sctl=null;
+$("sayStop").onclick=()=>sctl&&sctl.abort();
+const askAI=async()=>{
+  const txt=$("sayT").value.trim().slice(0,1000);
+  if(!txt){sstat.textContent="Décrivez d'abord le repas dans la case ci-dessus.";$("sayT").focus();return}
+  if(!sampleFn){sstat.textContent="Claude n'est pas joignable ici. Le calcul sur l'appareil reste disponible.";return}
+  sctl=new AbortController();$("sayGo").disabled=true;$("sayStop").hidden=false;$("sayEst").hidden=true;
+  sstat.textContent="Calcul en cours… quelques secondes.";
+  const list=foods().map(f=>`${f[0]} | ${f[2]} | ${f[3]}`).join("\n");
+  const prompt=`Tu aides une personne diabétique de type 1 à estimer les glucides d'un repas à partir de sa description en français, souvent dictée à la voix (fautes de transcription possibles).
+Description du repas :
+"""${txt}"""
+
+Pour chaque aliment mentionné, donne son poids en grammes tel qu'il est servi (cuit). Utilise les quantités dites : nombres, grammes, cuillères, louches, bols, tranches, « une grosse / petite assiette », « la moitié »… Convertis-les en grammes avec des équivalences courantes en France. Si aucune quantité n'est dite, prends la portion habituelle de la liste ci-dessous (ou une portion adulte courante). Un plat composé (ex. pâtes bolognaise) peut être découpé en ses éléments (pâtes cuites + sauce) pour plus de précision.
+Pour le nom, reprends exactement un nom de la liste quand l'aliment y figure ; sinon donne un nom court en français et une valeur moyenne de glucides pour 100 g.
+Liste (nom | glucides pour 100 g | portion habituelle en g) :
+${list}
+
+Réponds uniquement avec un objet JSON de cette forme :
+{"aliments":[{"nom":"Pâtes cuites","grammes":250,"glucides_100g":28,"quantite_dite":true}],"remarque":"une phrase courte en français : ce qui reste incertain, ou la question à se poser (ex. quelle taille de bol ?)"}
+quantite_dite vaut true si la quantité vient de la description, false si tu as pris une portion habituelle. Arrondis les grammes à 5 g près. N'ajoute aucun aliment qui n'est pas mentionné. Si le texte ne décrit pas de nourriture, renvoie une liste vide.`;
+  try{
+    const r=await sampleFn.json(prompt,{signal:sctl.signal,cache:false});
+    const items=(r&&Array.isArray(r.aliments)?r.aliments:[]).map(a=>({nom:String(a.nom||"").slice(0,80).trim(),g:Math.max(0,Math.round(+a.grammes||0)),c100:Math.max(0,Math.min(100,+a.glucides_100g||0)),conf:a.quantite_dite===true?"quantité dite":"portion habituelle"})).filter(a=>a.nom&&a.g>0);
+    if(!items.length){sstat.textContent="Aucun aliment reconnu dans la description. Essayez de nommer chaque aliment, par exemple « riz, poulet, une pomme ».";return}
+    proposal={items,note:String(r.remarque||"").slice(0,300),src:"texte"};
+    estEl=$("sayEst");showProposal();sstat.textContent="";
+  }catch(e){
+    sstat.textContent=e&&e.code==="cancelled"?"Calcul arrêté.":(MSG[e&&e.code]||"Le calcul n'a pas abouti. Vous pouvez réessayer.");
+    if(e&&["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(e.code))sampleFn=null;
+  }finally{$("sayGo").disabled=false;$("sayStop").hidden=true;sctl=null}
+};
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;let rec=null;const b=$("sayMic");b.hidden=false;
+  b.onclick=()=>{if(rec){rec.stop();return}
+    try{rec=new SR()}catch(e){b.hidden=true;return}
+    rec.lang="fr-FR";rec.interimResults=false;rec.continuous=false;const before=$("sayT").value.trim();
+    rec.onresult=ev=>{const t=Array.from(ev.results).map(x=>x[0].transcript).join(" ");$("sayT").value=(before?before+" ":"")+t};
+    rec.onerror=ev=>{sstat.textContent=ev.error==="not-allowed"||ev.error==="service-not-allowed"?"Le micro n'est pas accessible ici. Utilisez le micro du clavier de votre téléphone.":"Je n'ai pas bien entendu. Réessayez ou écrivez la phrase."};
+    rec.onend=()=>{rec=null;b.setAttribute("aria-pressed","false");b.textContent="🎤 Parler"};
+    try{rec.start();b.setAttribute("aria-pressed","true");b.textContent="⏹ Terminer";sstat.textContent="Je vous écoute…"}catch(e){rec=null;sstat.textContent="Le micro n'est pas accessible ici. Utilisez le micro du clavier de votre téléphone."}};
+})();
+
+/* ==== Moteur local : comprendre une phrase sans IA ni réseau ==== */
+const strip=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/œ/g,"oe").replace(/æ/g,"ae");
+const sg=w=>w.length>3&&/[sx]$/.test(w)?w.slice(0,-1):w;
+const W=w=>sg(strip(w));
+const setOf=s=>new Set(s.split(" ").filter(Boolean).map(W));
+const CONNECT=setOf("de du des d la le les l a à au aux en");
+const STOP=setOf("j ai eu avons avez mangé manger mange pris prendre bu boire y il elle on nous je tu me moi mon ma mes son sa ses ton ta tes ce cet cette ces ça ca midi soir matin repas dîner déjeuner souper goûter collation dessert entrée encore aussi environ approximativement presque à peu près quelque quelques fait maison chaud chaude froid froide cuit cuite cru crue nature frais fraîche bio sur dans par pour comme genre style voilà après avant hier aujourd hui ensuite enfin puis alors donc mais pas que qui est était c ai plutôt vraiment juste seulement accompagné accompagnée garni garnie façon recette sans");
+const ZERO=setOf("eau eaux café cafés thé tisane expresso espresso ristretto infusion poivre sel huile vinaigre vinaigrette herbes épices moutarde beurre crème glaçons glaçon citron");
+const NOFUZZ=setOf("poivre sel huile beurre crème sauce verre verte vert tasse bol pot part tarte morceau assiette tranche grosse gros petit petite bonne belle plat louche poignée boule barre carré paquet sachet canette bouteille portion moitié quart demi tiers cent mille");
+const NUM=new Map(Object.entries({zéro:0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,vingt:20,trente:30,quarante:40,cinquante:50,soixante:60,cent:100,mille:1000}).map(([k,v])=>[W(k),v]));
+const UW=new Map(Object.entries({g:"g",gr:"g",gramme:"g",grammes:"g",gram:"g",kg:"kg",kilo:"kg",kilos:"kg",ml:"ml",cl:"cl",dl:"dl",l:"l",litre:"l",litres:"l",décilitre:"dl",tranche:"tranche",tranches:"tranche",rondelle:"tranche",bol:"bol",bols:"bol",coupe:"bol",saladier:"bol",assiette:"assiette",assiettes:"assiette",assiettée:"assiette",plat:"assiette",csoupe:"csoupe",ccafe:"ccafe",cuillère:"csoupe",cuillères:"csoupe",cuiller:"csoupe",cas:"csoupe",cs:"csoupe",càs:"csoupe",cac:"ccafe",càc:"ccafe",cc:"ccafe",louche:"louche",louches:"louche",verre:"verre",verres:"verre",gobelet:"verre",tasse:"tasse",tasses:"tasse",mug:"mug",canette:"canette",cannette:"canette",can:"canette",bouteille:"bouteille",pot:"pot",pots:"pot",ramequin:"pot",barquette:"pot",part:"part",parts:"part",morceau:"morceau",morceaux:"morceau",bout:"morceau",carré:"carre",carrés:"carre",poignée:"poignee",poignées:"poignee",portion:"portion",portions:"portion",sachet:"sachet",paquet:"sachet",boule:"boule",boules:"boule",barre:"barre",pièce:"piece",pièces:"piece",unité:"piece"}).map(([k,v])=>[W(k),v]));
+const MASS={g:1,kg:1000,ml:1,cl:10,dl:100,l:1000};
+const SZ=new Map(Object.entries({petit:.7,petite:.7,petits:.7,petites:.7,mini:.5,grand:1.4,grande:1.4,gros:1.4,grosse:1.4,énorme:1.7,immense:1.7,copieux:1.6,copieuse:1.6,bon:1.2,bonne:1.2,beau:1.2,belle:1.2,moyen:1,moyenne:1,rempli:1.3,remplie:1.3,beaucoup:1.5,peu:.5,léger:.8,légère:.8}).map(([k,v])=>[W(k),v]));
+const FRAC=new Map([[W("demi"),.5],[W("demie"),.5],[W("moitié"),.5],[W("quart"),.25],[W("tiers"),1/3]]);
+const isNum=w=>/^\d+(\.\d+)?$/.test(w);
+const isQty=w=>isNum(w)||NUM.has(w)||UW.has(w)||SZ.has(w)||FRAC.has(w)||w==="etdemi"||w==="tre"||w==="x"||w==="bien";
+/* Synonymes : mot ou expression dite → aliment de la liste. « ap » = équivalence approximative, signalée à l'écran. */
+const SYN=[
+["pâtes,pâte,pattes,spaghetti,spaghettis,macaronis,macaroni,penne,pennes,tagliatelles,fusilli,coquillettes,nouilles,vermicelles,farfalle,linguine,cornettes,hörnli,hornli,pasta","Pâtes cuites"],
+["pâtes complètes,spaghetti complets","Pâtes complètes cuites"],["raviolis,ravioli,tortellini,tortellinis","Raviolis frais cuits"],
+["riz,riz basmati,riz thaï,riz blanc","Riz blanc cuit"],["risotto","Riz blanc cuit",1],["semoule,couscous","Semoule / couscous cuit"],["boulgour,bulgur","Boulgour cuit"],
+["pommes de terre,pomme de terre,patates,patate,pommes vapeur,pommes nature,pommes de terre vapeur,pommes de terre à l'eau","Pommes de terre cuites à l'eau"],
+["pommes de terre au four,pommes au four,pommes de terre en robe des champs,pommes en robe des champs","Pommes de terre au four (avec peau)"],["pommes sautées,pommes de terre sautées,pommes rissolées,pommes de terre rissolées","Pommes de terre au four (avec peau)",1],
+["purée,stocki,purée de pommes de terre","Purée de pommes de terre"],["röstis,rösti,roesti","Rösti"],["patate douce,patates douces","Patate douce cuite"],["gnocchi,gnocchis","Gnocchis cuits"],["spätzli,spätzle,knöpfli,knoepfli","Spätzli cuits"],["haricots blancs,flageolets","Haricots blancs cuits"],["haricots,haricot,haricots verts","Haricots verts cuits"],["maïs","Maïs doux en conserve"],
+["pain,pains,pain mi-blanc,tartine,tartines","Pain mi-blanc"],["pain aux céréales,pain aux noix","Pain bis",1],["toast,toasts,pain toast","Pain de mie (tranche ≈ 25 g)"],["gipfeli,croissants","Croissant"],["tresse,zopf","Tresse au beurre"],["crêpe,crêpes,galette","Crêpe nature"],["wrap,wraps,tortilla,tortillas","Wrap / tortilla de blé"],["pizza,pizzas","Pizza margherita"],["sandwich,sandwichs,sandwiches","Sandwich baguette garni (Suisse)"],
+["avoine,flocons d'avoine","Flocons d'avoine"],["müesli,musli,granola","Muesli"],["bircher,birchermüesli,bircher müesli","Birchermüesli préparé"],["porridge","Porridge au lait (sans sucre)"],["cornflakes,corn flakes,céréales","Corn flakes"],["chocapic,céréales chocolat","Céréales au chocolat"],["nutella,pâte à tartiner,ovomaltine crunchy cream","Pâte à tartiner chocolat-noisette"],["sucre,sucres,morceau de sucre","Sucre (morceau ≈ 5 g)"],["confitures","Confiture"],
+["nectarine,nectarines,brugnon","Pêche"],["mandarine,mandarines","Clémentine"],["raisins","Raisin"],["compote,compote de pommes","Compote sucrée"],["compote sans sucre,compote sans sucre ajouté","Compote sans sucre ajouté"],["salade de fruits","Pomme",1],["fruits rouges","Framboises",1],
+["carotte,carottes","Carottes cuites"],["salade,laitue,salade verte,mâche,roquette","Salade verte"],["épinards","Épinards cuits"],["courge,potiron,butternut","Courge / potiron cuit"],["champignon,champignons","Champignons"],["soupe,potage,velouté,minestrone","Soupe de légumes"],["légumes,légume,chou,chou-fleur,poireau,poireaux,aubergine,aubergines,asperges,fenouil,céleri,légumes vapeur,poêlée de légumes","Ratatouille",1],["oignons,oignon","Oignon cuit"],["betteraves","Betterave cuite"],
+["lait,lait entier,lait écrémé,lait de vache","Lait demi-écrémé"],["chocolat chaud,cacao,lait chocolat","Lait chocolaté"],["ovomaltine,ovo","Ovomaltine préparée au lait"],["yaourt,yogourt,yoghourt,yaourts,jogurt,yogurt","Yaourt nature"],["yaourt aux fruits,yaourt fraise,yaourt framboise,yaourt abricot,yaourt vanille,yaourt sucré,yaourt pêche,yaourt myrtille,yogourt aux fruits,yogourt fraise","Yaourt aux fruits sucré"],["séré,fromage blanc","Fromage blanc nature"],["petit-suisse,petits suisses","Petit-suisse nature"],["crème dessert,flan,pudding,crème vanille","Crème dessert vanille"],["glace,glaces,crème glacée,sorbet","Glace vanille",1],["fromage,fromages,gruyère,emmental,raclette fromage,mozzarella,feta,parmesan,camembert,brie,tête de moine,vacherin,tomme","Fromage (emmental, camembert…)"],
+["lasagne,lasagnes","Lasagnes bolognaise"],["quiche","Quiche lorraine"],["croque,croque-madame,croque madame","Croque-monsieur"],["burger,cheeseburger,hamburgers","Hamburger"],["nuggets","Nuggets de poulet"],["poisson pané,fish sticks,bâtonnets de poisson,fishsticks","Bâtonnets de poisson panés"],["escalope panée,cordon bleu,cordon-bleu,schnitzel,wienerschnitzel","Escalope / cordon bleu pané"],["fondue,fondue moitié-moitié","Fondue au fromage (sans le pain)"],
+["viande,poisson,œuf,œufs,oeuf,oeufs,poulet,bœuf,boeuf,porc,veau,agneau,steak,steaks,bifteck,entrecôte,côtelette,saucisse,saucisses,merguez,saumon,thon,cabillaud,truite,perche,filets de perche,crevettes,omelette,dinde,émincé,émincés,tofu,lard,lardons,bacon,chipolata,rôti,filet,poulet rôti,blanc de poulet,haché,viande hachée,boulettes,kebab viande,fruits de mer,moules","Viande, poisson ou œuf"],["jambon cru,jambon cuit","Jambon"],
+["chocolat,chocolats,chocolat suisse","Chocolat au lait"],["chocolat noir","Chocolat noir 70 %"],["petit beurre,petit-beurre,biscuit,biscuits","Petit-beurre (≈ 8 g)"],["cookies","Cookie"],["madeleines","Madeleine"],["gâteau,gâteaux,fondant,brownie,cake","Gâteau au chocolat",1],["tarte,tartes,tarte aux fruits","Tarte aux pommes",1],["gaufres","Gaufre"],["biscôme,biscômes,pain d'épice,pain d'épices,läckerli","Biscôme / pain d'épice"],["meringues","Meringue"],["mars,snickers,twix,barre chocolatée","Barre chocolatée au caramel"],["barre de céréales,barres de céréales","Barre de céréales"],["bonbon,bonbons,gummies,oursons","Bonbons"],
+["jus,jus de fruits,jus d'orange","Jus d'orange"],["jus de pomme,cidre doux,süssmost","Jus de pomme"],["coca,cola,coca-cola,soda,sodas,fanta,sprite","Soda sucré (cola)"],["rivella","Rivella rouge"],["ice tea,icetea,thé froid","Ice tea / thé froid sucré"],["limonade","Limonade sucrée"],["sirop","Sirop dilué"],["bières,bière","Bière"],["coca zéro,coca light,cola zéro,zéro,light,coca zero,pepsi max","Soda zéro / light"],
+["pop corn,popcorn","Pop-corn salé"],["crackers,bretzels,bretzel,flûtes salées","Crackers apéritif"],["amandes,noix,noisettes,noix de cajou","Amandes, noix"],["cacahuètes,cacahuète,arachides","Cacahuètes grillées"],["sauce tomate,sauce bolognaise,bolognaise,sauce napolitaine,coulis de tomate","Sauce tomate cuisinée"],["mayo,mayonnaise","Mayonnaise"]
+];
+/* Plats découpés en éléments : [noms d'appel, [[aliment, part du poids]], poids d'une portion, catégorie] */
+const RECIPES=[
+["pâtes bolognaise,spaghetti bolognaise,spaghettis bolognaise,pâtes bolo,spaghetti bolo,spaghettis bolo",[["Pâtes cuites",.72],["Sauce tomate cuisinée",.28]],350,"plat"],
+["pâtes carbonara,spaghetti carbonara,spaghettis carbonara",[["Pâtes cuites",.8],["Viande, poisson ou œuf",.2]],330,"plat"],
+["steak frites,poulet frites,steak-frites",[["Viande, poisson ou œuf",.45],["Frites",.55]],330,"plat"],
+["salade de pâtes",[["Pâtes cuites",.7],["Tomate",.3]],250,"plat"],["salade de riz",[["Riz blanc cuit",.7],["Tomate",.3]],250,"plat"],
+["salade de pommes de terre,salade de patates",[["Pommes de terre cuites à l'eau",.85],["Mayonnaise",.15]],250,"plat"],
+["chili con carne,chili",[["Haricots rouges cuits",.4],["Sauce tomate cuisinée",.3],["Viande, poisson ou œuf",.3]],300,"plat"],
+["riz cantonais",[["Riz blanc cuit",.8],["Viande, poisson ou œuf",.2]],300,"plat"],
+["couscous royal,couscous merguez,couscous poulet",[["Semoule / couscous cuit",.45],["Ratatouille",.3],["Viande, poisson ou œuf",.25]],400,"plat"],
+["raclette,une raclette",[["Pommes de terre cuites à l'eau",.55],["Fromage (emmental, camembert…)",.45]],350,"plat"],
+["tartine de confiture,tartines de confiture,tartine confiture",[["Pain mi-blanc",.65],["Confiture",.35]],55,"pain"],
+["tartine de nutella,tartines de nutella",[["Pain mi-blanc",.65],["Pâte à tartiner chocolat-noisette",.35]],55,"pain"],
+["café sucré,thé sucré",[["Sucre (morceau ≈ 5 g)",1]],5,"pdj"]
+];
+/* Poids d'une unité (g), selon l'aliment (f), sa catégorie (c), sinon défaut (d) ou multiple de la portion habituelle (m) */
+const UG={
+tranche:{f:{"Pain de mie (tranche ≈ 25 g)":25,"Pizza margherita":100,"Melon":150,"Pastèque":300,"Ananas":80,"Jambon":45,"Baguette":30,"Tresse au beurre":40,"Brioche":40,"Gâteau au chocolat":80,"Tarte aux pommes":120,"Quiche lorraine":150},c:{pain:35,lait:20,plat:45,sucre:80},m:1},
+bol:{f:{"Soupe de légumes":300,"Corn flakes":40,"Céréales au chocolat":40,"Muesli":60,"Flocons d'avoine":50,"Chips":40,"Pop-corn salé":40,"Porridge au lait (sans sucre)":300},c:{fec:200,pdj:50,fruit:150,leg:250,lait:250,bois:300,plat:300,snack:40},d:250},
+assiette:{f:{"Soupe de légumes":300,"Fondue au fromage (sans le pain)":250},c:{fec:250,leg:200,plat:350},m:1.3},
+csoupe:{c:{fec:20,pdj:20,lait:20,sucre:15},d:15},ccafe:{f:{"Sucre (morceau ≈ 5 g)":5},d:5},louche:{d:120},
+verre:{d:200},tasse:{d:200},mug:{d:300},canette:{d:330},bouteille:{f:{"Bière":330,"Bière sans alcool":330},d:500},
+pot:{c:{lait:125,fruit:100},m:1},part:{f:{"Pizza margherita":120},m:1},portion:{m:1},barre:{m:1},
+morceau:{f:{"Sucre (morceau ≈ 5 g)":5,"Chocolat noir 70 %":10,"Chocolat au lait":10,"Baguette":40},c:{pain:40,lait:30},m:1},
+carre:{d:6},poignee:{c:{fruit:40,leg:40,fec:40},d:30},sachet:{c:{snack:30,sucre:30},m:1},boule:{d:50},
+piece:{f:{"Baguette":250,"Fraises":15,"Framboises":4,"Cerises":8,"Raisin":5,"Myrtilles":1,"Dattes":8,"Abricots secs":8,"Amandes, noix":5,"Bonbons":5,"Chips":2,"Cacahuètes grillées":1,"Frites":5,"Nuggets de poulet":20,"Biscotte (≈ 10 g)":10,"Petit-beurre (≈ 8 g)":8,"Cookie":15,"Pizza margherita":300},m:1}};
+const ULAB={tranche:"tranche",bol:"bol",assiette:"assiette",csoupe:"cuillère à soupe",ccafe:"cuillère à café",louche:"louche",verre:"verre",tasse:"tasse",mug:"mug",canette:"canette",bouteille:"bouteille",pot:"pot",part:"part",portion:"portion",barre:"barre",morceau:"morceau",carre:"carré",poignee:"poignée",sachet:"sachet",boule:"boule",piece:"pièce"};
+
+function tokenize(text){
+  let s=String(text).toLowerCase().replace(/[’`]/g,"'")
+    .replace(/(\d),(\d)/g,"$1.$2").replace(/(\d+)\s*\/\s*(\d+)/g,(m,a,b)=>" "+(+b?Math.round(a/b*100)/100:a)+" ")
+    .replace(/½/g," 0.5 ").replace(/¼/g," 0.25 ").replace(/¾/g," 0.75 ")
+    .replace(/(\d)([a-zà-ÿ])/g,"$1 $2").replace(/([a-zà-ÿ])(\d)/g,"$1 $2")
+    .replace(/[,;!?\n+()\[\]:«»"]|\.(?!\d)/g," | ");
+  let R=s.split(/[\s'\-]+/).filter(Boolean),T=R.map(W);
+  const oR=[],oT=[];
+  for(let i=0;i<T.length;i++){
+    const t=T[i],n1=T[i+1],n2=T[i+2];
+    if(t==="petit"&&(n1==="dejeuner"||n1==="dej")){i++;continue}
+    if((t==="cuillere"||t==="cuiller"||t==="cuilliere"||t==="c")&&n1==="a"&&n2){
+      const u=["soupe","s"].includes(n2)?"csoupe":["cafe","the","c"].includes(n2)?"ccafe":null;
+      if(u){oT.push(u);oR.push(R.slice(i,i+3).join(" "));i+=2;continue}}
+    if((t==="cuillere"||t==="cuiller")&&oT.length&&["petite","petit"].includes(oT[oT.length-1])){oT[oT.length-1]="ccafe";oR[oR.length-1]+=" "+R[i];continue}
+    if(t==="et"){
+      if(n1==="demi"||n1==="demie"){oT.push("etdemi");oR.push("et "+R[i+1]);i++;continue}
+      const p=oT[oT.length-1];if(p&&NUM.has(p)&&n1&&NUM.has(n1))continue;
+      oT.push("|");oR.push("|");continue}
+    if(["avec","pui","plu","ou","ainsi","accompagne","accompagnee","suivi","suivie"].includes(t)){oT.push("|");oR.push("|");continue}
+    oT.push(t);oR.push(R[i]);
+  }
+  return {T:oT,R:oR};
+}
+function lev(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let p2=null,p=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){const c=[i];let mn=i;
+    for(let j=1;j<=b.length;j++){let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c[j]=v;if(v<mn)mn=v}
+    if(mn>max)return max+1;p2=p;p=c}
+  return p[b.length];
+}
+function tokEq(w,a){
+  if(w===a)return 1;
+  if(NOFUZZ.has(w)||isQty(w)||CONNECT.has(w))return 0;
+  const L=Math.min(w.length,a.length);
+  if(L>=5&&lev(w,a,1)<=1)return .8;
+  if(L>=7&&lev(w,a,2)<=2)return .7;
+  return 0;
+}
+const aliasToks=s=>tokenize(s).T.filter(t=>t!=="|"&&!CONNECT.has(t));
+let ALC=null,ALK="",FIRST=new Set();
+function aliases(){
+  const k=JSON.stringify([st.custom.length,st.custom[0]&&st.custom[0][0],st.learn.a]);
+  if(ALC&&k===ALK)return ALC;
+  const A=[],add=(phrase,o)=>{const t=aliasToks(phrase);if(t.length)A.push({...o,t,key:t.join(" ")})};
+  for(const f of foods()){
+    for(const part of f[0].replace(/\(.*?\)/g," ").replace(/\d+\s*%/g," ").split("/")){
+      add(part,{n:f[0],pr:0});
+      const t=aliasToks(part),t2=t.filter(x=>!/^cuit/.test(x));
+      if(t2.length&&t2.length<t.length)A.push({n:f[0],pr:0,t:t2,key:t2.join(" ")});
+    }
+  }
+  for(const [list,name,ap] of SYN)if(find(name))for(const p of list.split(","))add(p,{n:name,pr:1,ap:!!ap});
+  for(const [list,comp,por,c] of RECIPES)for(const p of list.split(","))add(p,{r:{nom:list.split(",")[0],comp,por,cat:c},pr:2});
+  for(const [key,name] of Object.entries(st.learn.a)){if(name===""||find(name))A.push({n:name,t:key.split(" "),key,pr:50,learned:1,ign:name===""})}
+  FIRST=new Set(A.map(a=>a.t[0]));ALC=A;ALK=k;return A;
+}
+function matchAt(T,i,al){
+  let j=i,q=0;
+  for(let k=0;k<al.t.length;k++){
+    if(k>0)while(j<T.length&&CONNECT.has(T[j]))j++;
+    if(j>=T.length||T[j]==="|")return null;
+    const e=tokEq(T[j],al.t[k]);if(!e)return null;q+=e*al.t[k].length;j++;
+  }
+  return {s:i,e:j,sc:q+al.pr+(al.t.length-1)*2,al};
+}
+function findMatches(T){
+  const A=aliases(),cand=[];
+  for(let i=0;i<T.length;i++){if(T[i]==="|"||CONNECT.has(T[i]))continue;if((isQty(T[i])||STOP.has(T[i]))&&!FIRST.has(T[i]))continue;
+    for(const al of A){const m=matchAt(T,i,al);if(m)cand.push(m)}}
+  cand.sort((a,b)=>b.sc-a.sc||(b.e-b.s)-(a.e-a.s));
+  const used=new Array(T.length).fill(false),out=[];
+  for(const m of cand){let ok=true;for(let k=m.s;k<m.e;k++)if(used[k]){ok=false;break}
+    if(!ok)continue;for(let k=m.s;k<m.e;k++)used[k]=true;out.push(m)}
+  return out.sort((a,b)=>a.s-b.s);
+}
+function parseQty(r){
+  let n=null,unit=null,grams=null,size=1,amp=false,any=false;
+  for(let i=0;i<r.length;i++){const w=r[i];
+    if(isNum(w)){n=parseFloat(w);any=true;continue}
+    if(NUM.has(w)){let cur=0,tot=0,j=i;
+      while(j<r.length&&NUM.has(r[j])){const v=NUM.get(r[j]);
+        if(v===100)cur=(cur||1)*100;else if(v===1000){tot+=(cur||1)*1000;cur=0}
+        else if(v===20&&cur%100===4)cur=cur-4+80;else cur+=v;j++}
+      n=tot+cur;i=j-1;any=true;continue}
+    if(w==="etdemi"){n=(n??1)+.5;any=true;continue}
+    if(FRAC.has(w)){n=(n??1)*FRAC.get(w);any=true;continue}
+    if(UW.has(w)){const u=UW.get(w);
+      if(MASS[u]){if((u==="l"||u==="g")&&!(i>0&&(isNum(r[i-1])||NUM.has(r[i-1]))))continue;grams=(n??1)*MASS[u];any=true;continue}
+      unit=u;any=true;continue}
+    if(w==="tre"){amp=true;continue}
+    if(w.length>=5&&!CONNECT.has(w)){let fu=null;for(const [k,u] of UW)if(k.length>=5&&lev(w,k,1)<=1){fu=u;break}if(fu&&!MASS[fu]){unit=fu;any=true;continue}}
+    if(SZ.has(w)){let v=SZ.get(w);if(amp){v=1+(v-1)*1.5;amp=false}size*=v;any=true;continue}
+  }
+  if(grams!=null&&unit==null)n=null;
+  return {n,unit,grams,size,any};
+}
+const r5=g=>Math.max(5,Math.round(g/5)*5);
+function unitGrams(unit,name,cat,por){
+  const u=UG[unit];if(!u)return por;
+  if(u.f&&u.f[name]!=null)return u.f[name];
+  if(u.c&&u.c[cat]!=null)return u.c[cat];
+  return u.d!=null?u.d:por*(u.m||1);
+}
+function weigh(name,cat,por,q){
+  if(q.grams!=null)return {g:Math.round(q.grams),how:"dit",key:null,f:1};
+  const unit=q.unit||(q.n!=null?"piece":null),key=(unit||"·")+"|"+name,L=st.learn.u;
+  let base,how;
+  if(L[key]!=null){base=L[key];how="appris"}
+  else if(unit==="piece"&&L["·|"+name]!=null&&!(UG.piece.f[name])){base=L["·|"+name];how="appris"}
+  else{base=unit?unitGrams(unit,name,cat,por):por;how=unit||q.size!==1?"dit":"habituel"}
+  const f=(q.n??1)*q.size;
+  return {g:r5(base*f),how,key,f};
+}
+function parsePhrase(text){
+  const {T,R}=tokenize(text.slice(0,1000));
+  const M=findMatches(T);
+  const sepBefore=i=>{for(let k=i-1;k>=0;k--){if(T[k]==="|")return k;}return -1};
+  for(let idx=0;idx<M.length;idx++){const m=M[idx],prev=M[idx-1];
+    const lo=Math.max(prev?prev.e:0,sepBefore(m.s)+1);
+    m.pre=T.slice(lo,m.s);m.preR=R.slice(lo,m.s);m.post=[];
+    if(prev&&lo===prev.e&&m.pre.length){const q=parseQty(m.pre),last=m.pre[m.pre.length-1];
+      if((q.grams!=null)&&!CONNECT.has(last)&&!parseQty(prev.pre).any){prev.post=m.pre;prev.postR=m.preR;m.pre=[];m.preR=[]}}
+  }
+  for(let idx=0;idx<M.length;idx++){const m=M[idx],nx=M[idx+1];let j=m.e,stop=nx?nx.s:T.length;
+    const sep=T.indexOf("|",m.e);if(sep>=0&&sep<stop)stop=sep;
+    if(!m.post.length&&j<stop&&(!nx||sep>=0&&sep<nx.s)){const r=T.slice(j,stop),q=parseQty(r);if(q.grams!=null||q.n!=null){m.post=r;m.postR=R.slice(j,stop)}}}
+  const items=[],unknown=[];
+  M.forEach((m,idx)=>{
+    const al=m.al;if(al.ign)return;
+    const before=m.pre.filter(t=>!CONNECT.has(t));
+    if(before.length&&before[before.length-1]==="san"||m.pre[m.pre.length-1]==="san")return;
+    if(al.n==="Sucre (morceau ≈ 5 g)"&&idx>0&&M[idx-1].e===m.s&&!m.pre.length)return;
+    let q=parseQty(m.pre.concat(m.post));
+    const prev=M[idx-1];
+    if(!q.any&&prev&&prev.e<=m.s&&m.pre.every(t=>CONNECT.has(t))&&prev.q&&prev.q.n>1&&(!prev.q.unit||prev.q.unit==="tranche"||prev.q.unit==="piece"))q={...q,n:prev.q.n,any:true,inh:1};
+    m.q=q;
+    let pr=(m.preR||[]).slice(),pt=m.pre.slice();while(pt.length&&STOP.has(pt[0])&&!isQty(pt[0])){pt.shift();pr.shift()}
+    const said=[...pr,...R.slice(m.s,m.e),...(m.postR||[])].filter(x=>x!=="|").join(" ").replace(/\s+/g," ").trim();
+    if(al.r){const r=al.r,w=weigh(r.nom,r.cat,r.por,q);
+      for(const [nm,fr] of r.comp){const f=find(nm);if(!f)continue;items.push({nom:nm,g:r5(w.g*fr),c100:f[2],how:w.how==="habituel"?"habituel":"dit",said,rec:r.nom,akey:al.key,key:null,f:1})}
+      return}
+    const f=find(al.n);if(!f)return;
+    const w=weigh(f[0],f[1],f[3],q);
+    items.push({nom:f[0],g:w.g,c100:f[2],how:w.how,said,ap:al.ap,learned:al.learned,akey:T.slice(m.s,m.e).filter(t=>!CONNECT.has(t)).join(" "),key:w.key,f:w.f,unit:q.grams!=null?null:(q.unit||(q.n!=null?"piece":null))});
+  });
+  // segments sans aliment reconnu → mots inconnus
+  let segS=0;
+  for(let i=0;i<=T.length;i++){if(i<T.length&&T[i]!=="|")continue;
+    if(!M.some(m=>m.s>=segS&&m.s<i)){const ks=[],rs=[];
+      for(let k=segS;k<i;k++){const t=T[k];if(CONNECT.has(t)||STOP.has(t)||ZERO.has(t)||isQty(t)||t.length<3)continue;ks.push(t);rs.push(R[k])}
+      if(ks.length)unknown.push({key:ks.join(" "),raw:rs.join(" "),seg:R.slice(segS,i).join(" ")})}
+    segS=i+1}
+  return {items,unknown};
+}
+function searchHits(text){
+  const {T}=tokenize(text),A=aliases(),out=new Set(),toks=T.filter(t=>t!=="|"&&!CONNECT.has(t));
+  for(const m of findMatches(T)){if(m.al.n)out.add(m.al.n);if(m.al.r)m.al.r.comp.forEach(c=>out.add(c[0]))}
+  const last=toks[toks.length-1];
+  if(last&&last.length>=3)for(const al of A)if(al.n&&al.t.some(t=>t.startsWith(last)))out.add(al.n);
+  return out;
+}
+
+/* ---- Phrase → assiette, calcul local ---- */
+let localProp=null,optsHTML="",optsKey="";
+const HOW={dit:"quantité dite",habituel:"portion habituelle",appris:"votre mesure"};
+function foodOptions(){const k=st.custom.length+"|"+(st.custom[0]||[""])[0];if(k!==optsKey){optsKey=k;optsHTML=Object.entries(CATS).map(([c,v])=>{const l=foods().filter(f=>f[1]===c);return l.length?`<optgroup label="${esc(v[0])}">${l.map(f=>`<option value="${esc(f[0])}">${esc(f[0])}</option>`).join("")}</optgroup>`:""}).join("")}return optsHTML}
+function runLocal(){
+  const txt=$("sayT").value.trim();
+  if(!txt){$("sayEst").hidden=true;sstat.textContent="";localProp=null;return}
+  localProp=parsePhrase(txt);renderLocal();
+}
+function renderLocal(){
+  const el=$("sayEst"),p=localProp;if(!p)return;
+  if(!p.items.length&&!p.unknown.length){el.hidden=true;sstat.textContent="Je ne trouve pas encore d'aliment dans cette phrase. Nommez chaque aliment, par exemple « riz, poulet, une pomme ».";return}
+  sstat.textContent="";el.hidden=false;
+  const tot=p.items.reduce((s,a)=>s+a.c100*a.g/100,0),o=foodOptions();
+  el.innerHTML=`<div class="sum"><span>Environ</span><b>${fmt(tot)} g</b><span>de glucides${p.unknown.length?", sans les mots inconnus":""}</span></div>
+  <ul>${p.items.map((a,k)=>`<li><div class="n">${esc(a.nom)}<span>« ${esc(a.said)} » → ${a.g} g · ${fmt(a.c100)} g pour 100 g${a.rec?" · plat découpé":""}${a.ap?" · équivalence approximative":""}</span>
+    <select class="sw" data-sw="${k}" aria-label="Changer l'aliment pour « ${esc(a.said)} »"><option value="">Pas le bon aliment ?</option>${o}</select></div>
+    <span class="tag ${a.how}">${HOW[a.how]}</span><b class="cg">${fmt(a.c100*a.g/100)} g</b><button class="x" data-pr="${k}" aria-label="Retirer ${esc(a.nom)} de la proposition">×</button></li>`).join("")}
+  ${p.unknown.map((u,k)=>`<li class="unk"><div class="n">« ${esc(u.raw)} »<span>Je ne connais pas encore ce mot. Dites-moi ce que c'est, je m'en souviendrai.</span>
+    <select class="sw" data-uk="${k}" aria-label="Quel aliment est « ${esc(u.raw)} » ?"><option value="">C'est quel aliment ?</option><option value="__ign">Ne pas compter (sans glucides)</option>${o}</select></div></li>`).join("")}</ul>
+  <div class="acts">${p.items.length?`<button class="btn" id="useLR">Remplacer l'assiette</button><button class="btn ghost" id="useLA">Ajouter à l'assiette</button>`:""}${sampleFn&&p.unknown.length?`<button class="btn ghost" id="sayAI">Demander à Claude (en ligne)</button>`:""}</div>
+  <p class="note">Calculé sur cet appareil, sans réseau. Vérifiez les poids, et pesez quand c'est possible. Si vous corrigez un poids dans l'assiette, l'appli s'en souviendra.</p>`;
+}
+function applyLocal(replace){
+  const prev=st.plate.map(p=>[...p]);
+  if(replace)st.plate=[];
+  for(const a of localProp.items)st.plate.push(a.key?[a.nom,a.g,[a.key,a.f]]:[a.nom,a.g]);
+  $("sample").hidden=true;$("sayEst").hidden=true;$("sayT").value="";localProp=null;render();
+  $("rows").scrollIntoView({behavior:"smooth",block:"center"});
+  toast("Repas placé dans l'assiette. Vérifiez les poids.",()=>{st.plate=prev;render()});
+}
+let sayTmo=0;
+$("sayT").addEventListener("input",()=>{clearTimeout(sayTmo);sayTmo=setTimeout(runLocal,350)});
+$("sayGo").onclick=()=>{if(!$("sayT").value.trim()){sstat.textContent="Décrivez d'abord le repas dans la case ci-dessus.";$("sayT").focus();return}runLocal();if(localProp&&localProp.items.length)$("sayEst").scrollIntoView({behavior:"smooth",block:"nearest"})};
+$("sayEst").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="useLR")applyLocal(true);else if(b.id==="useLA")applyLocal(false);else if(b.id==="sayAI")askAI();
+  else if(b.dataset.pr!==undefined&&localProp){localProp.items.splice(+b.dataset.pr,1);renderLocal()}});
+$("sayEst").addEventListener("change",e=>{const s=e.target;if(!s.value||!localProp)return;
+  if(s.dataset.sw!==undefined){const a=localProp.items[+s.dataset.sw];st.learn.a[a.akey]=s.value;save();runLocal();toast(`Compris : « ${a.said} » = ${s.value}. Je m'en souviendrai.`)}
+  else if(s.dataset.uk!==undefined){const u=localProp.unknown[+s.dataset.uk],v=s.value==="__ign"?"":s.value;st.learn.a[u.key]=v;save();runLocal();toast(v?`Compris : « ${u.raw} » = ${v}.`:`« ${u.raw} » ne sera plus compté.`)}});
+
+/* ---- Journal du jour et suggestions ---- */
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()};
+const slotOf=t=>{const d=new Date(t),h=d.getHours()+d.getMinutes()/60;return h>=4.5&&h<10.5?0:h<14.5?1:h<17.5?2:3};
+const SLOT=["le petit-déjeuner","midi","le goûter","le soir"];
+function lastGrams(n){for(const e of st.log)for(const p of e.items)if(p[0]===n)return p[1];return null}
+function usualGrams(f){const L=st.learn.u["·|"+f[0]];return L!=null?L:(lastGrams(f[0])||f[3])}
+function renderToday(){
+  const k=dayKey(Date.now()),list=st.log.filter(e=>dayKey(e.t)===k),tot=list.reduce((a,e)=>a+e.c,0);
+  $("today").innerHTML=list.length?list.map(e=>{const i=st.log.indexOf(e);return`<li><div class="n">${new Date(e.t).toLocaleTimeString("fr-CH",{hour:"2-digit",minute:"2-digit"})} · ${fmt(e.c)} g<span>${e.items.map(p=>esc(p[0])).join(", ")}</span></div><button class="btn ghost" data-relog="${i}">Recharger</button><button class="x" data-dlog="${i}" aria-label="Retirer ce repas du journal">×</button></li>`}).join("")+`<li class="tday"><span>Total du jour</span><b>${fmt(tot)} g</b></li>`:`<li class="empty">Rien de noté aujourd'hui. Touchez « J'ai mangé ce repas » après le repas : l'appli apprendra vos habitudes et proposera vos repas courants.</li>`;
+}
+function renderSug(){
+  const now=Date.now(),sl=slotOf(now),same=st.log.filter(e=>slotOf(e.t)===sl),groups=new Map(),fc=new Map();
+  for(const e of same){const sig=e.items.map(p=>p[0]).sort().join("|");const g=groups.get(sig)||{n:0,e};g.n++;groups.set(sig,g)}
+  for(const e of st.log){const w=slotOf(e.t)===sl?2:1;for(const p of e.items)if(find(p[0]))fc.set(p[0],(fc.get(p[0])||0)+w)}
+  const inPlate=new Set(st.plate.map(p=>p[0]));
+  const meals=[...groups.values()].filter(g=>g.e.items.length>1).sort((a,b)=>b.n-a.n||b.e.t-a.e.t).slice(0,2);
+  const fl=[...fc.entries()].filter(([n])=>!inPlate.has(n)).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  $("sug").innerHTML=meals.length||fl.length?`<p class="note" style="margin:0 0 6px">Souvent pour ${SLOT[sl]} :</p><div class="chips">${meals.map(g=>`<button class="chip meal" data-relog="${st.log.indexOf(g.e)}">↺ ${esc(g.e.items.map(p=>p[0].split(/[ (\/,]/)[0]).join(" + "))} · ${fmt(g.e.c)} g</button>`).join("")}${fl.map(([n])=>`<button class="chip" data-add="${esc(n)}">+ ${esc(n)}</button>`).join("")}</div>`:"";
+}
+function renderMem(){
+  const U=Object.entries(st.learn.u),A=Object.entries(st.learn.a);
+  $("mem").innerHTML=U.length||A.length?U.map(([k,g])=>{const [u,n]=k.split("|");return`<li><div class="n">${u==="·"?"Votre portion de "+esc(n):(ULAB[u]?"1 "+ULAB[u]+" de "+esc(n):esc(n))}<span>≈ ${g} g</span></div><button class="x" data-fu="${esc(k)}" aria-label="Oublier">×</button></li>`}).join("")+A.map(([k,n])=>`<li><div class="n">« ${esc(k)} »<span>${n?"= "+esc(n):"ne compte pas"}</span></div><button class="x" data-fa="${esc(k)}" aria-label="Oublier">×</button></li>`).join(""):`<li class="empty">Rien pour l'instant. Quand vous corrigez un poids ou expliquez un mot, l'appli le retient ici, sur cet appareil.</li>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.relog!==undefined){const en=st.log[+d.relog];if(!en)return;const prev=st.plate;st.plate=en.items.map(p=>[p[0],p[1]]);$("sample").hidden=true;render();$("rows").scrollIntoView({behavior:"smooth",block:"center"});toast("Repas rechargé.",()=>{st.plate=prev;render()})}
+  else if(d.dlog!==undefined){const k=+d.dlog,old=st.log.splice(k,1)[0];render();toast("Repas retiré du journal.",()=>{st.log.splice(k,0,old);render()})}
+  else if(d.fu!==undefined){delete st.learn.u[d.fu];render()}
+  else if(d.fa!==undefined){delete st.learn.a[d.fa];render()}
+});
+$("eat").onclick=()=>{if(!st.plate.length){toast("L'assiette est vide.");return}
+  const items=st.plate.map(p=>[p[0],p[1]]),c=st.plate.reduce((a,p)=>a+carbs(p),0);
+  st.log.unshift({t:Date.now(),items,c});st.log=st.log.slice(0,400);render();toast(`Noté dans le journal : ${fmt(c)} g.`,()=>{st.log.shift();render()})};
+
+/* ---- Hors ligne et installation ---- */
+const net=()=>{$("offline").hidden=navigator.onLine!==false};
+addEventListener("online",net);addEventListener("offline",net);net();
+let instEv=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("inst").hidden=false});
+$("inst").onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$("inst").hidden=true};
+try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+
+/* ---- Composer l'assiette en images : surface × hauteur × densité → grammes ---- */
+/* Variante : [aliment de la liste, libellé, densité en g/cm³ (aliment en tas, tel que servi), forme (0,6 = tas bombé, 0,9 = tranche plate), hauteur par défaut en cm] */
+const FAM={
+pates:{l:"Pâtes",v:[["Pâtes cuites","courtes ou perles",.55,.6,3],["Pâtes cuites","spaghetti",.6,.6,3],["Pâtes complètes cuites","complètes",.55,.6,3],["Pâtes aux œufs cuites","aux œufs, nouilles",.5,.6,3],["Spätzli cuits","spätzli",.6,.6,3],["Raviolis frais cuits","raviolis",.65,.6,3]],p:"pl"},
+riz:{l:"Riz, céréales",v:[["Riz blanc cuit","riz blanc",.75,.6,3],["Riz complet cuit","riz complet",.75,.6,3],["Semoule / couscous cuit","semoule",.65,.6,3],["Quinoa cuit","quinoa",.75,.6,3],["Boulgour cuit","boulgour",.7,.6,3],["Polenta cuite","polenta",.95,.9,2]],p:"pd"},
+pdt:{l:"Pommes de terre",v:[["Pommes de terre cuites à l'eau","vapeur",.65,.6,4],["Pommes de terre au four (avec peau)","au four, sautées",.6,.6,4],["Purée de pommes de terre","purée",.9,.6,3],["Frites","frites",.35,.6,4],["Frites au four (surgelées)","frites au four",.35,.6,4],["Rösti","rösti",.75,.9,1.5],["Patate douce cuite","patate douce",.65,.6,4],["Gnocchis cuits","gnocchis",.65,.6,3]]},
+leg:{l:"Légumes",v:[["Haricots verts cuits","haricots verts",.5,.6,3],["Brocoli cuit","brocoli",.45,.6,4],["Carottes cuites","carottes",.65,.6,3],["Courgette cuite","courgettes",.7,.6,3],["Épinards cuits","épinards",.8,.6,2],["Ratatouille","poêlée, ratatouille",.85,.6,3],["Champignons","champignons",.55,.6,3],["Tomate","tomates",.6,.6,3],["Salade verte","salade",.15,.6,4]],c:["vapeur","poêlés","crus"]},
+legu:{l:"Légumineuses",v:[["Lentilles cuites","lentilles",.8,.6,3],["Pois chiches cuits","pois chiches",.7,.6,3],["Haricots rouges cuits","haricots rouges",.75,.6,3],["Haricots blancs cuits","haricots blancs",.75,.6,3],["Petits pois cuits","petits pois",.65,.6,3],["Maïs doux en conserve","maïs",.7,.6,3]],p:"pd"},
+viande:{l:"Viande",v:[["Viande, poisson ou œuf","nature, grillée",1,.9,1.5],["Escalope / cordon bleu pané","panée, cordon bleu",.9,.9,1.5],["Nuggets de poulet","nuggets",.7,.7,2],["Cervelas","saucisse",1,.7,2.5],["Viande, poisson ou œuf","œufs, omelette",.9,.9,1.5]]},
+poisson:{l:"Poisson",v:[["Viande, poisson ou œuf","nature",1,.9,1.5],["Bâtonnets de poisson panés","pané",.8,.9,1.5]]},
+sauce:{l:"Sauce",v:[["Sauce tomate cuisinée","tomate, bolognaise",1.05,1,.5],["Mayonnaise","mayonnaise",.95,.6,1],["Ketchup","ketchup",1.1,.6,1]]},
+plat:{l:"Plat cuisiné",v:[["Lasagnes bolognaise","lasagnes",1,.9,4],["Hachis parmentier","hachis parmentier",.95,.9,4],["Quiche lorraine","quiche",.8,.9,3],["Pizza margherita","pizza",.7,.9,1.5],["Fondue au fromage (sans le pain)","fondue",1,.6,1]]}
+};
+const ICON={
+pates:`<g fill="#f2c14e" stroke="#b9822c" stroke-width="1.4"><rect x="5" y="20" width="20" height="8" rx="3" transform="rotate(-28 15 24)"/><rect x="20" y="13" width="20" height="8" rx="3" transform="rotate(18 30 17)"/><rect x="16" y="29" width="20" height="8" rx="3" transform="rotate(-8 26 33)"/></g><g fill="#f7d77e" stroke="#b9822c" stroke-width="1"><circle cx="10" cy="38" r="3.4"/><circle cx="38" cy="34" r="3.4"/><circle cx="40" cy="8" r="3"/></g>`,
+riz:`<path d="M6 30 Q24 8 42 30 Z" fill="#fbfaf4" stroke="#c9c4b4" stroke-width="1.4"/><g fill="#fff" stroke="#b9b29c" stroke-width=".9">${[[14,25],[20,20],[27,19],[33,24],[22,27],[29,27],[17,29]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.8" ry="1.4" transform="rotate(${(x*7)%60-30} ${x} ${y})"/>`).join("")}</g><path d="M4 31 H44 Q40 42 24 42 Q8 42 4 31 Z" fill="#6fa8d6"/>`,
+pdt:`<ellipse cx="17" cy="27" rx="11" ry="8.5" fill="#e3b962" stroke="#a87a2c" stroke-width="1.4"/><ellipse cx="31" cy="21" rx="11" ry="9" fill="#ecc778" stroke="#a87a2c" stroke-width="1.4"/><g fill="#a87a2c"><circle cx="28" cy="19" r="1"/><circle cx="35" cy="24" r="1"/><circle cx="14" cy="27" r="1"/></g><g fill="#f2b134" stroke="#c98a3c" stroke-width="1"><rect x="10" y="35" width="26" height="4.5" rx="1.5" transform="rotate(-6 23 37)"/></g>`,
+leg:`<path d="M20 44 V30" stroke="#5a8f3a" stroke-width="5" stroke-linecap="round"/><g fill="#3f9c5a"><circle cx="13" cy="24" r="7"/><circle cx="21" cy="18" r="8"/><circle cx="28" cy="25" r="6.5"/></g><path d="M33 40 L44 12" stroke="#e8792c" stroke-width="7" stroke-linecap="round"/><path d="M44 12 l2 -6 M44 12 l4 -3" stroke="#3f9c5a" stroke-width="2" stroke-linecap="round"/>`,
+legu:`<g fill="#a5683a" stroke="#6e4220" stroke-width=".9">${[[12,30],[19,26],[26,30],[33,26],[16,36],[23,35],[30,36],[37,33],[22,20],[29,21]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3.6" ry="3"/>`).join("")}</g>`,
+viande:`<path d="M7 24 Q8 11 24 11 Q41 11 42 23 Q42 36 26 37 Q8 38 7 24 Z" fill="#c75b4a" stroke="#8a3226" stroke-width="1.5"/><path d="M14 20 Q22 16 30 21 M16 28 Q24 25 33 29" stroke="#f3d3c8" stroke-width="2" fill="none"/><path d="M8 40 Q24 46 40 39" stroke="#d9a441" stroke-width="3" fill="none" stroke-dasharray="2 2"/>`,
+poisson:`<path d="M6 24 Q18 10 32 24 Q18 38 6 24 Z" fill="#7fb0d0" stroke="#3f6f90" stroke-width="1.4"/><path d="M32 24 L43 15 L41 24 L43 33 Z" fill="#7fb0d0" stroke="#3f6f90" stroke-width="1.4"/><circle cx="13" cy="22" r="1.8" fill="#1b1d24"/>`,
+sauce:`<path d="M24 6 Q34 18 34 25 A10 10 0 0 1 14 25 Q14 18 24 6 Z" fill="#d9442e" stroke="#9c2a1a" stroke-width="1.4"/><ellipse cx="24" cy="41" rx="17" ry="4" fill="#d9442e" opacity=".55"/>`,
+plat:`<rect x="6" y="14" width="36" height="24" rx="5" fill="#f3efe5" stroke="#8a7a5a" stroke-width="1.5"/><rect x="9" y="18" width="30" height="5" fill="#e8b04a"/><rect x="9" y="23" width="30" height="5" fill="#c9533c"/><rect x="9" y="28" width="30" height="6" fill="#f2c14e"/><path d="M2 20 H6 M42 20 H46" stroke="#8a7a5a" stroke-width="3" stroke-linecap="round"/>`
+};
+const DISH={plate:["Assiette plate",21,"Ø de la partie plate (sans le bord)"],creuse:["Assiette creuse",18,"Ø du creux"],petite:["Petite assiette",15,"Ø de la partie plate"],bol:["Bol",400,"contenance en ml"]};
+const DISHICON={plate:`<ellipse cx="24" cy="26" rx="21" ry="9" fill="var(--rim)" stroke="var(--soft)" stroke-width="1.2"/><ellipse cx="24" cy="25" rx="13" ry="5" fill="var(--bg)" stroke="var(--soft)" stroke-width=".8"/>`,
+creuse:`<path d="M3 21 Q24 44 45 21" fill="var(--rim)" stroke="var(--soft)" stroke-width="1.2"/><ellipse cx="24" cy="21" rx="21" ry="6" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2"/>`,
+petite:`<ellipse cx="24" cy="27" rx="15" ry="6.5" fill="var(--rim)" stroke="var(--soft)" stroke-width="1.2"/><ellipse cx="24" cy="26" rx="9" ry="3.6" fill="var(--bg)" stroke="var(--soft)" stroke-width=".8"/>`,
+bol:`<path d="M8 18 Q8 40 24 40 Q40 40 40 18 Z" fill="var(--rim)" stroke="var(--soft)" stroke-width="1.2"/><ellipse cx="24" cy="18" rx="16" ry="4.5" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.2"/>`};
+const SHARES=[[.125,"⅛"],[.25,"¼"],[1/3,"⅓"],[.5,"½"],[2/3,"⅔"],[.75,"¾"],[1,"tout"]];
+const FILLS=[[.25,"¼"],[.5,"à moitié"],[.75,"¾"],[1,"plein"],[1.2,"bombé"]];
+const cs=(()=>{const c=st.cmp&&typeof st.cmp==="object"?st.cmp:{};c.dish=DISH[c.dish]?c.dish:"plate";c.d=Object.assign(Object.fromEntries(Object.entries(DISH).map(([k,v])=>[k,v[1]])),c.d||{});c.fill=+c.fill||.75;c.items=Array.isArray(c.items)?c.items.filter(i=>FAM[i.f]&&FAM[i.f].v[i.v]):[];st.cmp=c;return c})();
+const cv=it=>FAM[it.f].v[it.v];
+function cGrams(it){const [n,,dens,shape]=cv(it);let vol;
+  if(cs.dish==="bol")vol=cs.d.bol*cs.fill*it.s;
+  else{const r=cs.d[cs.dish]/2;vol=Math.PI*r*r*it.s*it.h*shape}
+  return r5(vol*dens)}
+function cCarb(it){const f=find(cv(it)[0]);return f?f[2]*cGrams(it)/100:0}
+const ico=(k,sz=40)=>`<svg viewBox="0 0 48 48" width="${sz}" height="${sz}" aria-hidden="true">${ICON[k]||DISHICON[k]}</svg>`;
+function topView(){
+  const items=cs.items,tot=items.reduce((a,i)=>a+i.s,0),sc=tot>1?1/tot:1,bol=cs.dish==="bol";
+  let a0=-90,parts="";
+  const pat={pl:"url(#cpl)",pd:"url(#cpd)"};
+  items.forEach((it,k)=>{const f=find(cv(it)[0]),col=f?CATS[f[1]][1]:"#999",sw=it.s*sc*360;if(sw<=0)return;
+    const a1=a0+sw,R=bol?66:70,rad=d=>d*Math.PI/180,x0=100+R*Math.cos(rad(a0)),y0=100+R*Math.sin(rad(a0)),x1=100+R*Math.cos(rad(a1)),y1=100+R*Math.sin(rad(a1));
+    const d=sw>=359.9?`M100 ${100-R}A${R} ${R} 0 1 1 99.9 ${100-R}Z`:`M100 100L${x0} ${y0}A${R} ${R} 0 ${sw>180?1:0} 1 ${x1} ${y1}Z`;
+    const p=FAM[it.f].p;
+    parts+=`<path d="${d}" fill="${col}" stroke="var(--bg)" stroke-width="2"/>${p?`<path d="${d}" fill="${pat[p]}"/>`:""}`;
+    if(it.s*sc>=.1){const m=rad(a0+sw/2),lx=100+R*.58*Math.cos(m),ly=100+R*.58*Math.sin(m);parts+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="2.5" paint-order="stroke">${esc(cv(it)[1].split(/[ ,]/)[0])}</text>`}
+    a0=a1});
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(DISH[cs.dish][0])} vue du dessus">
+  <defs><pattern id="cpl" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="7" height="3" rx="1.5" fill="rgba(255,255,255,.35)"/></pattern><pattern id="cpd" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="rgba(255,255,255,.4)"/></pattern></defs>
+  <ellipse cx="104" cy="106" rx="94" ry="94" fill="color-mix(in srgb,var(--ink) 8%,transparent)"/>
+  ${bol?`<circle cx="100" cy="100" r="88" fill="var(--rim)"/><circle cx="100" cy="100" r="74" fill="var(--plate)" stroke="var(--line)" stroke-width="3"/>`:`<circle cx="100" cy="100" r="94" fill="var(--rim)"/><circle cx="100" cy="100" r="${cs.dish==="petite"?62:72}" fill="var(--plate)" stroke="var(--line)"/>`}
+  <g transform="${cs.dish==="petite"?"translate(100 100) scale(.86) translate(-100 -100)":""}">${parts}</g>
+  ${items.length?"":`<text x="100" y="104" text-anchor="middle" font-size="12" fill="var(--soft)">touchez un aliment</text>`}</svg>`;
+}
+function sideView(it){
+  const [,,,shape]=cv(it),h=it.h,px=Math.min(h,8)*7,y=62;
+  const pile=shape>=.85?`<rect x="45" y="${y-px}" width="76" height="${px}" rx="3" fill="${CATS[(find(cv(it)[0])||[,"perso"])[1]][1]}"/>`:`<path d="M34 ${y} Q83 ${y-2*px} 132 ${y} Z" fill="${CATS[(find(cv(it)[0])||[,"perso"])[1]][1]}"/>`;
+  const ticks=[1,2,3,4,5,6,7,8].map(c=>`<line x1="150" x2="${c%2?154:157}" y1="${y-c*7}" y2="${y-c*7}" stroke="var(--soft)"/>${c%2?"":`<text x="160" y="${y-c*7+3}" font-size="8" fill="var(--soft)">${c}</text>`}`).join("");
+  return `<svg viewBox="0 0 172 72" class="side" role="img" aria-label="Vue de côté : ${String(h).replace(".",",")} cm de haut">${pile}<path d="M8 ${y} H160" stroke="var(--soft)" stroke-width="2"/><path d="M8 ${y} Q4 ${y-3} 2 ${y-7}" stroke="var(--soft)" stroke-width="2" fill="none"/><line x1="150" x2="150" y1="${y}" y2="${y-56}" stroke="var(--soft)"/>${ticks}<line x1="30" x2="150" y1="${y-px}" y2="${y-px}" stroke="var(--accink)" stroke-dasharray="3 3"/></svg>`;
+}
+const fingers=h=>{const f=h/1.5;return f<.75?"moins d'un doigt":f<1.25?"≈ 1 doigt":`≈ ${fmt(Math.round(f*2)/2)} doigts`};
+function renderCmp(){
+  const bol=cs.dish==="bol",tot=cs.items.reduce((a,i)=>a+i.s,0);
+  $("cDish").innerHTML=Object.entries(DISH).map(([k,v])=>`<button class="dish" data-cd="${k}" aria-pressed="${cs.dish===k}">${ico(k,44)}<span>${v[0]}</span></button>`).join("");
+  $("cDim").innerHTML=`<label>${DISH[cs.dish][2]}<span class="dim"><input id="cDimI" type="number" inputmode="numeric" min="${bol?100:8}" max="${bol?1500:35}" value="${cs.d[cs.dish]}"><em>${bol?"ml":"cm"}</em></span></label>${bol?`<div><span class="note" style="margin:0">Rempli</span><div class="seg2">${FILLS.map(([v,l])=>`<button data-cf="${v}" aria-pressed="${Math.abs(cs.fill-v)<.01}">${l}</button>`).join("")}</div></div>`:""}`;
+  $("cTiles").innerHTML=Object.entries(FAM).map(([k,f])=>`<button class="tile" data-ct="${k}">${ico(k)}<span>${f.l}</span></button>`).join("");
+  $("cTop").innerHTML=topView();
+  $("cItems").innerHTML=cs.items.map((it,k)=>{const F=FAM[it.f],v=cv(it),c=cCarb(it);
+    return `<li><div class="chd">${ico(it.f,32)}<b>${F.l}</b><button class="x" data-cx="${k}" aria-label="Retirer ${esc(F.l)}">×</button></div>
+    <div class="seg2" role="group" aria-label="Sorte">${F.v.map((x,i)=>`<button data-cv="${k}:${i}" aria-pressed="${it.v===i}">${esc(x[1])}</button>`).join("")}</div>
+    ${F.c?`<div class="seg2 cook" role="group" aria-label="Cuisson">${F.c.map(x=>`<button data-cc="${k}:${x}" aria-pressed="${it.c===x}">${x}</button>`).join("")}</div>`:""}
+    <div class="crow"><span class="note" style="margin:0">${bol?"Part du bol":"Place dans l'assiette"}</span><div class="seg2">${SHARES.map(([s,l])=>`<button data-cs="${k}:${s}" aria-pressed="${Math.abs(it.s-s)<.01}">${l}</button>`).join("")}</div></div>
+    ${bol?"":`<div class="hrow">${sideView(it)}<label class="hl">Hauteur <b id="cHv${k}">${String(it.h).replace(".",",")} cm</b> <span id="cHf${k}">${fingers(it.h)}</span><input type="range" min="0.5" max="8" step="0.5" value="${it.h}" data-ch="${k}" aria-label="Hauteur de ${esc(v[1])} en centimètres"></label></div>`}
+    <p class="cres" id="cR${k}">≈ <b>${cGrams(it)} g</b> de ${esc(v[0])} → <b>${fmt(c)} g</b> de glucides</p></li>`}).join("");
+  const tc=cs.items.reduce((a,i)=>a+cCarb(i),0);
+  $("cSum").innerHTML=cs.items.length?`${tot>1.01?`<p class="warn" style="font-size:14px;margin:0 0 10px">Les parts dépassent ${bol?"le bol":"l'assiette"} (${Math.round(tot*100)} %). Réduisez une part, ou c'est un repas très copieux.</p>`:""}<div class="sum"><span>Environ</span><b id="cTot">${fmt(tc)} g</b><span>de glucides</span></div>
+    <div class="acts"><button class="btn" data-cput="1">Remplacer l'assiette</button><button class="btn ghost" data-cput="0">Ajouter à l'assiette</button><button class="btn ghost" data-cclr="1">Recommencer</button></div>`:"";
+  save();
+}
+function cUpdate(k){const it=cs.items[k];$("cHv"+k).textContent=String(it.h).replace(".",",")+" cm";$("cHf"+k).textContent=fingers(it.h);
+  const sv=$("cItems").children[k].querySelector("svg.side");sv.outerHTML=sideView(it);
+  const v=cv(it);$("cR"+k).innerHTML=`≈ <b>${cGrams(it)} g</b> de ${esc(v[0])} → <b>${fmt(cCarb(it))} g</b> de glucides`;
+  $("cTot").textContent=fmt(cs.items.reduce((a,i)=>a+cCarb(i),0))+" g";save()}
+$("cmpP").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.cd){cs.dish=d.cd;renderCmp()}
+  else if(d.cf){cs.fill=+d.cf;renderCmp()}
+  else if(d.ct){const F=FAM[d.ct],v=F.v[0],free=Math.max(0,1-cs.items.reduce((a,i)=>a+i.s,0));
+    const s=SHARES.map(x=>x[0]).filter(x=>x<=Math.max(free,.125)+.001).pop()||.25;
+    cs.items.push({f:d.ct,v:0,s:Math.min(s,d.ct==="sauce"?.25:.5),h:v[4],c:F.c?F.c[0]:undefined});renderCmp();
+    const li=$("cItems").lastElementChild;if(li)li.scrollIntoView({behavior:"smooth",block:"nearest"})}
+  else if(d.cx!==undefined){cs.items.splice(+d.cx,1);renderCmp()}
+  else if(d.cv){const [k,i]=d.cv.split(":").map(Number),it=cs.items[k];it.v=i;it.h=cv(it)[4];renderCmp()}
+  else if(d.cc){const [k,x]=d.cc.split(":");cs.items[+k].c=x;renderCmp()}
+  else if(d.cs){const [k,s]=d.cs.split(":").map(Number);cs.items[k].s=s;renderCmp()}
+  else if(d.cclr){cs.items=[];renderCmp()}
+  else if(d.cput!==undefined){const prev=st.plate.map(p=>[...p]);if(d.cput==="1")st.plate=[];
+    for(const it of cs.items){const g=cGrams(it);if(g>0)st.plate.push([cv(it)[0],g])}
+    $("sample").hidden=true;render();$("rows").scrollIntoView({behavior:"smooth",block:"center"});
+    toast("Assiette composée placée. Vérifiez les poids.",()=>{st.plate=prev;render()})}
+});
+$("cmpP").addEventListener("input",e=>{const t=e.target;if(t.dataset.ch!==undefined){cs.items[+t.dataset.ch].h=+t.value;cUpdate(+t.dataset.ch)}});
+$("cmpP").addEventListener("change",e=>{const t=e.target;if(t.id==="cDimI"){const v=parseFloat(t.value);const bol=cs.dish==="bol";if(v>0)cs.d[cs.dish]=Math.min(bol?1500:35,Math.max(bol?100:8,Math.round(v)));renderCmp()}});
+renderCmp();
+
+const io=new IntersectionObserver(([en])=>{$("bar").style.display=en.isIntersecting?"none":"flex"});io.observe($("fig"));
+$("sample").hidden=!first;
+render();
+}
+</script>
+</body>
+</html>
